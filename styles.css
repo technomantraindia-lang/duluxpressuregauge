@@ -296,7 +296,22 @@ img { max-width: 100%; display: block; }
   padding: 6px;
   cursor: pointer;
 }
-.mobile-toggle span { width: 24px; height: 2px; background: var(--navy); border-radius: 2px; }
+.mobile-toggle span {
+  width: 22px;
+  height: 2px;
+  background: var(--navy);
+  border-radius: 2px;
+  transition: transform 0.28s var(--ease-out), opacity 0.2s ease;
+}
+.mobile-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.mobile-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+.mobile-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
 
 /* HERO: CLEAN WHITE & ICE BLUE STUDIO BANNER */
 .hero-section {
@@ -2688,13 +2703,7 @@ body.modal-open { overflow: hidden; }
 }
 @media (max-width: 768px) {
   .hide-sm { display: none; }
-  .main-nav { display: none; }
-  .main-nav.mobile-open {
-    display: flex; flex-direction: column; position: absolute; top: 78px; left: 0; right: 0;
-    background: var(--white); padding: 20px; border-bottom: 1px solid var(--border);
-  }
   .mega-menu { display: none; }
-  .mobile-toggle { display: flex; }
   .hero-trust-strip, .hookup-feature-card.navy-card, .hookup-quad-grid, .media-legend, .spotlight-top, .spotlight-specs, .about-kpi-row, .compliance-tiles, .engineering-pillars, .bench-mode-tabs, .catalog-grid, .flagship-grid, .industries-grid, .process-mini-grid, .bento-grid, .reviews-bars, .form-row, .footer-inner {
     grid-template-columns: 1fr;
   }
@@ -2917,30 +2926,52 @@ body.modal-open { overflow: hidden; }
   .mobile-toggle span { display: block; }
   .main-nav.mobile-open {
     position: absolute;
-    top: 68px;
+    top: 100%;
     right: 0;
     left: 0;
-    z-index: 150;
+    z-index: 250;
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 2px;
-    padding: 12px 20px 18px;
+    max-height: calc(100vh - 68px);
+    overflow-y: auto;
+    padding: 12px 20px 20px;
+    border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.98);
-    box-shadow: 0 18px 30px rgba(6, 20, 66, 0.14);
+    background: rgba(255, 255, 255, 0.99);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 22px 40px rgba(6, 20, 66, 0.16);
     visibility: visible;
     opacity: 1;
+    animation: mobileMenuSlide 0.24s var(--ease-out);
   }
+  @keyframes mobileMenuSlide {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .main-nav.mobile-open > a[href="#simulator"],
+  .main-nav.mobile-open > a[href="#reviews"] {
+    display: flex;
+    order: 4;
+  }
+  .main-nav.mobile-open > a[href="#enquiry"] { order: 6; }
   .main-nav.mobile-open .nav-link,
   .main-nav.mobile-open .nav-dropdown .dropdown-trigger {
     justify-content: space-between;
     width: 100%;
-    padding: 13px 4px;
+    padding: 13px 6px;
+    font-size: 15px;
+    color: var(--navy);
     border-bottom: 1px solid var(--border);
   }
+  .main-nav.mobile-open > a:last-of-type { border-bottom: 0; }
+  .main-nav.mobile-open .nav-link:hover,
+  .main-nav.mobile-open .nav-link.active {
+    color: var(--blue);
+  }
   .main-nav.mobile-open .nav-link::after { display: none; }
-  .main-nav.mobile-open .nav-dropdown { display: block; }
+  .main-nav.mobile-open .nav-dropdown { display: block; order: 3; }
   .main-nav.mobile-open .nav-dropdown .dropdown-trigger { display: flex; }
 
   .hero-section { padding: 42px 0 50px; }
@@ -2983,7 +3014,7 @@ body.modal-open { overflow: hidden; }
   .brand-logo { height: 34px; }
   .quote-trigger span { display: none; }
   .quote-trigger { padding: 9px 11px; }
-  .main-nav.mobile-open { top: 62px; padding-right: 16px; padding-left: 16px; }
+  .main-nav.mobile-open { top: 100%; padding-right: 16px; padding-left: 16px; }
 
   .full-banner-video { height: 220px; object-fit: cover; }
   .hero-section { padding: 34px 0 42px; }
@@ -3028,7 +3059,6 @@ body {
 @media (max-width: 900px) {
   main,
   footer,
-  .site-header,
   .about-showcase-section,
   .about-banner-bg {
     max-width: 100%;

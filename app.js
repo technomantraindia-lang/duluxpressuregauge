@@ -646,6 +646,11 @@ const closeMobileMenu = () => {
 };
 mobileToggle.setAttribute('aria-expanded', 'false');
 mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMobileMenu));
+document.addEventListener('click', event => {
+  if (mainNav.classList.contains('mobile-open') && !siteHeader.contains(event.target)) {
+    closeMobileMenu();
+  }
+});
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') closeMobileMenu();
 });
