@@ -1,280 +1,628 @@
-// Aero Instruments (DULUX™) - Interactive Engineering & Catalog Script
+// DULUX™ - Interactive Engineering & Catalog Script
+
+const PRODUCT_SLUGS = {
+  commercial: 'commercial-pressure-gauge.html',
+  economical: 'economical-pressure-gauge.html',
+  industrial: 'industrial-pressure-gauge.html',
+  master: 'stainless-steel-test-master-gauge.html',
+  'chemical-diaphragm': 'chemical-sealed-diaphragm-gauge.html',
+  'electric-contact': 'electric-contact-pressure-gauge.html',
+  digital: 'digital-pressure-gauge.html',
+  homogenizer: 'homogenizer-gauge.html',
+  mrp: 'mrp-pressure-gauge.html',
+  'bmt-gas': 'bmt-gas-filled-pressure-gauge.html',
+  capsule: 'capsule-gauge.html',
+  triclover: 'triclover-gauge.html',
+  magnehelic: 'magnehelic-gauge.html',
+  'compact-sealed': 'compact-sealed-gauge.html'
+};
 
 const PRODUCTS = [
   {
     id: 'commercial',
     page: 'Brochure P.02',
     category: 'industrial',
+    categoryLabel: 'Industrial & Master',
     type: 'dial-black',
+    image: 'images/Commercial Pressure Gauge.png',
     name: 'Commercial Pressure Gauge',
     accuracy: 'Class 2.5 (2.5%)',
     dials: '40, 50, 63, 95, 150, 250 mm',
     protection: 'IP54',
-    summary: 'Rugged black-finished steel or optional SS case with dual scale (PSI & kg/cm²) and 130% overload protection.',
-    specs: {
-      'Dial Size (mm)': '40, 50, 63, 95, 150, 250',
+    summary: 'Rugged black-finished steel or optional stainless-steel case with standard dual scale (PSI & kg/cm²) and 130% overload protection for OEM & commercial utility lines.',
+    features: [
+      'Rugged construction',
+      'Protection IP54',
+      'Overload protection 130%',
+      'Standard dial dual scale (psi, kg/cm²)',
+      'Dry configuration'
+    ],
+    generalSpecs: {
+      'Dial Size in mm': '40, 50, 63, 95, 150, 250',
       'Construction': 'Open front with push-in ring',
-      'Process Connection': '1/8" NPT/BSP, 1/4" NPT/BSP (M) — Lower, Back',
-      'Wetted Material': 'Brass / Phosphor Bronze (optional SS 316)',
-      'Case & Window': 'Black finished steel (optional SS) / Instrument glass',
-      'Permissible Temp': 'Ambient: -25…60°C | Medium: Max. 65°C',
+      'Process Connection': '1/8" NPT/BSP, 1/4" NPT/BSP (M)',
+      'Connection Location': 'Lower, back',
+      'Accuracy': 'Class 2.5 (2.5%)',
+      'Protection According': 'IP54',
       'Mounting': 'Standard stem, optional panel, bracket, surface'
+    },
+    materialSpecs: {
+      'Pressure Connection': 'Brass, optional Stainless Steel 316',
+      'Tube': 'Phosphor Bronze, optional Stainless Steel 316',
+      'Case / Ring': 'Black finished steel case, optional Stainless Steel case',
+      'Window': 'Instrument glass, optional polycarbonate cap',
+      'Dial': 'Aluminium, black markings on white background',
+      'Pointer': 'Aluminium, black',
+      'Movement': 'Brass, optional Stainless Steel'
+    },
+    permissibleSpecs: {
+      'Ambient Temperature': '-25 … 60 °C',
+      'Medium Temperature': 'Max. 65 °C',
+      'Storage Temperature': '-40 … 65 °C',
+      'Temperature Effect': 'Max. 0.3% / 10 K'
     }
   },
   {
     id: 'economical',
     page: 'Brochure P.03',
     category: 'industrial',
+    categoryLabel: 'Industrial & Master',
     type: 'dial-ss',
+    image: 'images/Econ omical Pressure Gauge.png',
     name: 'Economical Pressure Gauge',
     accuracy: 'Class 1.6 (1.6% F.S.)',
     dials: '40, 50, 63, 100, 150 mm',
     protection: 'IP65',
-    summary: 'Open front cylindrical SS304/316L crimp bezel gauge available in dry or glycerine-filled configurations.',
-    specs: {
-      'Dial Size (mm)': '40, 50, 63, 100, 150',
+    summary: 'Open-front cylindrical stainless-steel gauge with crimp-type bezel ring, SS304/316L measuring system, and dry or liquid-filled operation usable to full scale.',
+    features: [
+      'Rugged stainless steel construction',
+      'Protection IP65',
+      'Usable to full scale',
+      'Overload protection 130%',
+      'Dry or liquid filled',
+      'Measuring system stainless steel'
+    ],
+    generalSpecs: {
+      'Dial Size in mm': '40, 50, 63, 100, 150',
       'Construction': 'Open front cylindrical case with crimp type bezel ring',
-      'Process Connection': '1/8", 1/4", 3/8", 1/2" BSP/NPT (M), M20x1.5(M)',
-      'Wetted Material': 'SS 304, 316, optional 316L',
-      'Filling Liquids': 'Dry or Glycerine, Silicone, Halocarbon',
-      'Permissible Temp': 'Ambient: -25…60°C | Medium: Max. 100°C',
-      'Mounting': 'Standard stem, optional panel, bracket, surface'
+      'Process Connection': '1/8", 1/4" BSP / NPT (M) | 1/4", 3/8", 1/2" BSP / NPT (M), M20x1.5 (M)',
+      'Connection Location': 'Lower, back',
+      'Accuracy': 'Class 1.6 (1.6% F.S.)',
+      'Protection According': 'IP65',
+      'Filling Liquids': 'Glycerine, silicone, halocarbon, others on request',
+      'Mounting': 'Standard stem, optional panel, bracket, surface or others on request'
+    },
+    materialSpecs: {
+      'Pressure Connection': 'Stainless Steel 304, 316, 316L',
+      'Tube': 'Stainless Steel 316, optional 316L',
+      'Case / Bayonet Ring': 'Stainless Steel 304, optional 316L',
+      'Window': 'Acrylic glass, optional laminated safety glass',
+      'Dial': 'Aluminium, black markings on white background',
+      'Pointer': 'Plastic, Aluminium, black',
+      'Movement': 'Stainless Steel 304'
+    },
+    permissibleSpecs: {
+      'Ambient Temperature': '-25 … 60 °C',
+      'Medium Temperature': 'Max. 100 °C',
+      'Storage Temperature': '-40 … 60 °C',
+      'Temperature Effect': 'Max. 0.3% / 10 K'
     }
   },
   {
     id: 'industrial',
     page: 'Brochure P.04',
     category: 'industrial',
+    categoryLabel: 'Industrial & Master',
     type: 'dial-ss',
-    image: 'images/industries/industry gauge.png',
+    image: 'images/Industrial Pressure Gauge.png',
     name: 'Industrial Pressure Gauge',
     accuracy: 'Class 1.0 (1% F.S.)',
     dials: '100, 150, 250 mm',
     protection: 'IP65 / IP66 / IP67',
-    summary: 'Heavy-duty socket-and-case welded construction with snap-action bayonet ring, blow-out disc, and optional zero adjust.',
-    specs: {
-      'Dial Size (mm)': '100, 150, 250',
-      'Construction': 'Socket & case welded, snap action bayonet ring with blow-out disc',
-      'Process Connection': '1/8", 1/4", 3/8", 1/2" BSP/NPT (M), M20x1.5(M)',
-      'Wetted Material': 'SS 316, optional 316L | Toughened / Safety glass',
-      'Filling & Options': 'Dry or Glycerine filled | Optional contacts & external zero adjust',
-      'Permissible Temp': 'Max. 200°C (dry), Max. 100°C (liquid filled)',
-      'Mounting': 'Standard stem, optional panel, bracket, surface'
+    summary: 'Heavy-duty socket-and-case welded stainless-steel gauge with snap-action bayonet ring, rear blow-out disc, and optional electrical contacts or external zero adjustment.',
+    features: [
+      'Rugged stainless steel construction',
+      'Socket and case welded',
+      'Protection IP65, IP66 and IP67',
+      'Usable to full scale',
+      'Overload protection 130%',
+      'Dry or liquid filled',
+      'Optional contacts',
+      'Optional external Zero Adjustment'
+    ],
+    generalSpecs: {
+      'Dial Size in mm': '100, 150, 250',
+      'Construction': 'Open front cylindrical case with snap action bayonet ring with blow-out disc',
+      'Process Connection': '1/8", 1/4", 3/8", 1/2" BSP / NPT (M), M20x1.5 (M) — Others on request',
+      'Connection Location': 'Lower, back',
+      'Accuracy': 'Class 1 (1% F.S.)',
+      'Protection According': 'IP65 / IP66 / IP67',
+      'Filling Liquids': 'Glycerine',
+      'Mounting': 'Standard stem, optional panel, bracket, surface or others on request'
+    },
+    materialSpecs: {
+      'Pressure Connection': 'Stainless Steel 316, optional 316L',
+      'Tube': 'Stainless Steel 316, optional 316L',
+      'Case / Bayonet Ring': 'Stainless Steel 304, optional 316L',
+      'Window': 'Toughened glass, optional Safety Glass, acrylic glass',
+      'Dial': 'Aluminium, black markings on white background, others on request',
+      'Pointer': 'Aluminium, black, optional micrometre adjustment',
+      'Movement': 'Stainless Steel'
+    },
+    permissibleSpecs: {
+      'Ambient Temperature': '-25 … 60 °C',
+      'Medium Temperature': 'Max. 200 °C (dry), Max. 100 °C (for liquid filled)',
+      'Storage Temperature': '-40 … 60 °C',
+      'Temperature Effect': 'Max. 0.3% / 10 K'
     }
   },
   {
     id: 'master',
     page: 'Brochure P.05',
     category: 'industrial',
+    categoryLabel: 'Industrial & Master',
     type: 'dial-master',
-    image: 'images/industries/SS Test & Master Gauge.png',
-    name: 'SS Test & Master Gauge',
+    image: 'images/Stain l e ss Steel Test & Master.png',
+    name: 'Stainless Steel Test & Master Gauge',
     accuracy: 'Class 0.25 (0.25% F.S.)',
     dials: '150, 250 mm',
     protection: 'IP65',
-    summary: 'High-precision jewel-bearing movement with automatic temperature compensation and polished mirror-band dial.',
-    specs: {
-      'Dial Size (mm)': '150, 250',
-      'Construction': 'Bayonet ring, optional Solid Front for 150mm',
-      'Process Connection': '1/4", 3/8", 1/2" BSP/NPT (M), M20x1.5(M) — Lower',
-      'Wetted Material': 'SS 316 / Beryllium Copper, optional Monel',
-      'Dial & Pointer': 'Polished mirror band dial | Knife-edge micrometre pointer',
-      'Movement': 'High-precision jewel bearing with automatic temp compensation',
-      'Mounting': 'Standard stem, optional panel, bracket, surface'
+    summary: 'Precision laboratory and calibration master gauge built with jewel-bearing temperature-compensated movement, mirror-band anti-parallax dial, and knife-edge pointer.',
+    features: [
+      'Rugged stainless steel construction',
+      'Protection IP65',
+      'Usable to full scale',
+      'Easy access for calibration',
+      'Ambient temperature compensation',
+      'Optional external Zero Adjustment'
+    ],
+    generalSpecs: {
+      'Dial Size in mm': '150, 250',
+      'Construction': 'Open front cylindrical case with snap action bayonet ring (optional Solid front for 150 mm)',
+      'Process Connection': '1/4", 3/8", 1/2" BSP / NPT (M), M20x1.5 (M) — Others on request',
+      'Connection Location': 'Lower',
+      'Accuracy': 'Class 0.25 (0.25% F.S.)',
+      'Protection According': 'IP65',
+      'Mounting': 'Standard stem, optional panel, bracket, surface or others on request'
+    },
+    materialSpecs: {
+      'Pressure Connection': 'Stainless Steel 316, optional Monel',
+      'Tube': 'Beryllium copper, optional Monel',
+      'Case / Bayonet Ring': 'Stainless Steel 304, optional 316L',
+      'Window': 'Instrument glass, optional laminated safety glass, acrylic glass',
+      'Dial': 'Aluminium, black markings on white background, with polished mirror band',
+      'Pointer': 'Aluminium, black knife edge, optional micrometre adjustment, others on request',
+      'Movement': 'High precision jewel bearing with temperature compensation'
+    },
+    permissibleSpecs: {
+      'Ambient Temperature': '-25 … 60 °C',
+      'Medium Temperature': 'Max. 100 °C',
+      'Storage Temperature': '-40 … 60 °C',
+      'Temperature Effect': 'Automatic compensated'
     }
   },
   {
     id: 'chemical-diaphragm',
     page: 'Brochure P.06',
     category: 'diaphragm',
+    categoryLabel: 'Diaphragm & Sanitary',
     type: 'flanged',
-    image: 'images/industries/Chemical & Schaffer Diaphragm Gauge.png',
-    name: 'Chemical & Schaffer Diaphragm Gauge',
+    wide: true,
+    image: 'images/Chemical Sealed & Flange Type & SMS & Schaffer Diaphragm Gauge.png',
+    name: 'Chemical Sealed, Flange Type, SMS & Schaffer Diaphragm Gauge',
     accuracy: 'Class 1.6 (1.6% F.S.)',
     dials: '100, 150 mm',
     protection: 'IP54 / Opt. IP65',
-    summary: 'Chemical sealed, Flange type, SMS & Schaffer diaphragm gauge engineered for corrosive, viscous, or crystallizing media.',
-    specs: {
-      'Dial Size (mm)': '100, 150',
-      'Construction': 'Open front cylindrical case, optional rear blow-out disc',
-      'Flange Standard': '1/2" to 4" NB ANSI B16.5, DIN / BS Flange & SMS',
-      'Diaphragm Material': 'SS 316L, optional PTFE lined / PTFE protected',
-      'Process Connection': '1/4", 3/8", 1/2" BSP/NPT (M), M20x1.5(M) or Direct Flange',
-      'Pointer & Movement': 'Micrometre adjustment pointer | SS 304 movement',
-      'Mounting': 'Standard stem or direct flange'
-    }
+    summary: 'Chemical sealed, ANSI/DIN Flange, SMS sanitary, and Schaffer diaphragm pressure gauges engineered to isolate the sensing element from corrosive, viscous, or crystallizing media.',
+    features: [
+      'Stainless steel construction',
+      'Suitable for corrosive environments',
+      'Protection IP54 (Optional IP65)',
+      'Usable to full scale',
+      'Overload protection 130%'
+    ],
+    generalSpecs: {
+      'Dial Size in mm': '100, 150',
+      'Construction': 'Open front cylindrical case, optional with blow-out disc at the back',
+      'Process Connection': '1/4", 3/8", 1/2" BSP / NPT (M), M20x1.5 (M) | Direct flange as per DIN/ANSI — Others on request',
+      'Connection Location': 'Lower, back',
+      'Accuracy': 'Class 1.6 (1.6% F.S.)',
+      'Protection According': 'IP54, Optional IP65',
+      'Mounting': 'Standard stem or flange'
+    },
+    materialSpecs: {
+      'Process Connection': 'Stainless Steel 316, optional Stainless Steel 316L, PTFE lined',
+      'Diaphragm': 'Stainless Steel 316L, optional PTFE protected',
+      'Case / Bayonet Ring': 'Stainless Steel 304, optional 316L',
+      'Window': 'Instrument glass, optional laminated safety glass',
+      'Dial': 'Aluminium, black markings on white background',
+      'Pointer': 'Aluminium, black, optional micrometre adjustment',
+      'Movement': 'Stainless Steel 304',
+      'Flange': '1/2" to 4" NB ANSI B16.5 DIN/BS Flange and other on request'
+    },
+    permissibleSpecs: null
   },
   {
     id: 'electric-contact',
     page: 'Brochure P.07',
     category: 'digital',
+    categoryLabel: 'Digital & Contact',
     type: 'contact',
+    image: 'images/Electr ic Contact Pressure Gauge.png',
     name: 'Electric Contact Pressure Gauge',
     accuracy: 'Class 1.0 (1.0% F.S.)',
     dials: '100, 150 mm',
     protection: 'IP65 / IP66 / IP67',
-    summary: 'Socket-welded SS316 gauge integrated with adjustable set-point electrical contacts for automated pump & alarm control.',
-    specs: {
-      'Dial Size (mm)': '100, 150',
-      'Construction': 'Bayonet ring, optional solid front, SS socket & plastic knob',
-      'Process Connection': '1/4", 3/8", 1/2" BSP/NPT (M), M20x1.5(M)',
-      'Wetted Material': 'SS 316 connection, SS 316L tube',
-      'Filling Liquids': 'Glycerine or Transformer Oil',
-      'Permissible Temp': 'Ambient: -25…60°C | Medium: Max. 100°C',
-      'Mounting': 'Standard stem, optional panel, bracket, surface'
+    summary: 'Socket-and-case welded stainless-steel gauge fitted with adjustable set-point electrical contacts for automated pump switching, process interlocks, and alarm signalling.',
+    features: [
+      'Rugged stainless steel construction',
+      'Socket and case welded',
+      'Protection IP65, IP66 and IP67',
+      'Usable to full scale',
+      'Overload protection 130%',
+      'Optional adjustable contacts'
+    ],
+    generalSpecs: {
+      'Dial Size in mm': '100, 150',
+      'Construction': 'Open front cylindrical case with snap action bayonet ring, optional solid front',
+      'Process Connection': '1/4", 3/8", 1/2" BSP / NPT (M), M20x1.5 (M) — Others on request',
+      'Connection Location': 'Lower, back',
+      'Accuracy': 'Class 1.0 (1.0% F.S.)',
+      'Protection According': 'IP65',
+      'Filling Liquids': 'Glycerine, transformer oil',
+      'Mounting': 'Standard stem, optional panel, bracket, surface or others on request'
+    },
+    materialSpecs: {
+      'Pressure Connection': 'Stainless Steel 316',
+      'Tube': 'Stainless Steel 316L',
+      'Case / Bayonet Ring': 'Stainless Steel 304, optional 316L',
+      'Window': 'Instrument glass, optional laminated, acrylic glass',
+      'Dial': 'Aluminium, black markings on white background, with polished mirror band',
+      'Pointer': 'Aluminium, black knife edge, optional micrometre adjustment, others on request',
+      'Movement': 'Brass and Stainless Steel 304',
+      'Socket and Knob': 'SS Socket and Plastic Knob'
+    },
+    permissibleSpecs: {
+      'Ambient Temperature': '-25 … 60 °C',
+      'Medium Temperature': 'Max. 100 °C',
+      'Storage Temperature': '-40 … 60 °C',
+      'Temperature Effect': 'Max. 0.3% / 10 K'
     }
   },
   {
     id: 'digital',
     page: 'Brochure P.08',
     category: 'digital',
+    categoryLabel: 'Digital & Contact',
     type: 'digital',
-    image: 'images/industries/digigtal pressure.png',
+    image: 'images/Digital Pressure Gauge.png',
     name: 'Digital Pressure Gauge',
     accuracy: '±0.1 / 0.25 / 0.5 / 1.0% F.S.',
     dials: '80 mm (5-Digit LCD)',
     protection: 'IP65 / IP67',
-    summary: 'High-precision piezoresistive sensor with large backlit 5-digit LCD, multi-unit switching (Bar, PSI, MPa, kg/cm²), and Peak Hold.',
-    specs: {
-      'Dial Size (mm)': '80 mm',
-      'Display & Sensor': '5-digit Backlit LCD | High-precision piezoresistive sensor',
-      'Pressure Units': 'Bar, PSI, MPa, kg/cm² (Zero, Peak Hold, Min/Max)',
-      'Over-Pressure': 'Up to 150% F.S.',
-      'Wetted Material': 'SS 316 / SS 304 (optional 316L)',
-      'Process Connection': '1/4", 3/8", 1/2" BSP/NPT (M), M20x1.5(M) — Lower',
+    summary: 'High-precision piezoresistive pressure gauge featuring a large 5-digit backlit LCD, instant multi-unit conversion (Bar, PSI, MPa, kg/cm²), Zero, Peak Hold, and Min/Max logging.',
+    features: [
+      'High-precision digital pressure measurement',
+      'Large backlit LCD display for clear visibility',
+      'Stainless Steel SS304 / SS316 wetted parts',
+      'IP65 / IP67 dust and water protection',
+      'Multiple pressure units (Bar, PSI, MPa, kg/cm²)',
+      'Zero, Peak Hold, and Min/Max functions',
+      'Over-pressure protection up to 150% F.S.'
+    ],
+    generalSpecs: {
+      'Dial Size in mm': '80 mm',
+      'Construction': '5-digit Backlit LCD Display, high-precision piezoresistive pressure sensor, tough polycarbonate viewing window, compact & maintenance-free design for harsh industrial environments',
+      'Process Connection': '1/4", 3/8", 1/2" BSP / NPT (M), M20x1.5 (M) — Others on request',
+      'Connection Location': 'Lower',
+      'Accuracy': '±0.1, 0.25, 0.5, 1.0% F.S.',
+      'Protection According': 'IP65 / IP67',
       'Mounting': 'Standard Bottom Mounting'
-    }
+    },
+    materialSpecs: {
+      'Pressure Connection': 'Stainless Steel 316',
+      'Case / Bayonet Ring': 'Stainless Steel 304, optional 316L',
+      'Window': 'Instrument glass (optional laminated glass) / Tough polycarbonate window'
+    },
+    permissibleSpecs: null
   },
   {
     id: 'homogenizer',
     page: 'Brochure P.09',
     category: 'diaphragm',
+    categoryLabel: 'Diaphragm & Sanitary',
     type: 'homogenizer',
+    image: 'images/Homogenizer Gauge.png',
     name: 'Homogenizer Gauge',
     accuracy: 'Class 1.6 (1.6% F.S.)',
     dials: '100 mm',
     protection: 'IP54 / Opt. IP65',
-    summary: 'Sanitary stainless-steel diaphragm gauge with dedicated homogenizer unit connection for dairy, pharma, and high-pressure food lines.',
-    specs: {
-      'Dial Size (mm)': '100 mm',
-      'Construction': 'Open front cylindrical case, optional blow-out disc',
-      'Process Connection': 'Standard Homogenizer unit (others on request)',
-      'Wetted Material': 'SS 316 connection, SS 316L diaphragm',
-      'Overload Protection': '130% usable to full scale',
-      'Mounting': 'Standard Homogenizer unit (Bottom)'
-    }
+    summary: 'Heavy-duty sanitary SS316L diaphragm pressure gauge fitted with a standard homogenizer mounting flange for high-pressure dairy, food, and pharmaceutical homogenizers.',
+    features: [
+      'Stainless steel construction',
+      'Suitable for corrosive environments',
+      'Protection IP54 (Optional IP65)',
+      'Usable to full scale',
+      'Overload protection 130%'
+    ],
+    generalSpecs: {
+      'Dial Size in mm': '100',
+      'Construction': 'Open front cylindrical case, optional with blow-out disc at the back',
+      'Process Connection': 'Homogenizer unit — Others on request',
+      'Connection Location': 'Bottom',
+      'Accuracy': 'Class 1.6 (1.6% F.S.)',
+      'Protection According': 'IP54, Optional IP65',
+      'Mounting': 'Standard Homogenizer unit'
+    },
+    materialSpecs: {
+      'Process Connection': 'Stainless Steel 316, optional Stainless Steel 316L',
+      'Diaphragm': 'Stainless Steel 316L',
+      'Case / Bayonet Ring': 'Stainless Steel 304, optional 316L',
+      'Window': 'Instrument glass, optional laminated safety glass',
+      'Dial': 'Aluminium, black markings on white background',
+      'Pointer': 'Aluminium, black, optional micrometre adjustment',
+      'Movement': 'Stainless Steel 304'
+    },
+    permissibleSpecs: null
   },
   {
     id: 'mrp',
     page: 'Brochure P.10',
     category: 'industrial',
+    categoryLabel: 'Industrial & Master',
     type: 'mrp',
+    image: 'images/MRP Pressure Gauge.png',
     name: 'MRP Pressure Gauge',
     accuracy: 'Class 1.0 (1% F.S.)',
     dials: '100, 150, 250 mm',
     protection: 'IP65 / IP66 / IP67',
-    summary: 'Equipped with a red Maximum Reading Pointer (MRP) to capture peak system pressure spikes alongside live pressure.',
-    specs: {
-      'Dial Size (mm)': '100, 150, 250',
-      'Construction': 'Socket & case welded, snap action bayonet ring with blow-out disc',
-      'Pointer': 'Aluminium black + red MRP Maximum Reading Pointer',
-      'Wetted Material': 'SS 316, optional 316L',
-      'Permissible Temp': 'Max. 200°C (dry), Max. 100°C (liquid filled)',
-      'Filling & Options': 'Glycerine | Optional contacts & external zero adjustment'
+    summary: 'Socket-and-case welded SS316 industrial gauge fitted with a red Maximum Reading Pointer (MRP) to capture and hold peak pressure surges on hydraulic and pump test rigs.',
+    features: [
+      'Rugged stainless steel construction',
+      'Socket and case welded',
+      'Protection IP65, IP66 and IP67',
+      'Usable to full scale',
+      'Overload protection 130%',
+      'Dry or liquid filled',
+      'Optional contacts',
+      'Optional external Zero Adjustment and MRP Pointer'
+    ],
+    generalSpecs: {
+      'Dial Size in mm': '100, 150, 250',
+      'Construction': 'Open front cylindrical case with snap action bayonet ring with blow-out disc',
+      'Process Connection': '1/8", 1/4", 3/8", 1/2" BSP / NPT (M), M20x1.5 (M) — Others on request',
+      'Connection Location': 'Lower, back',
+      'Accuracy': 'Class 1 (1% F.S.)',
+      'Protection According': 'IP65 / IP66 / IP67',
+      'Filling Liquids': 'Glycerine',
+      'Mounting': 'Standard stem, optional panel, bracket, surface or others on request'
+    },
+    materialSpecs: {
+      'Pressure Connection': 'Stainless Steel 316, optional 316L',
+      'Tube': 'Stainless Steel 316, optional 316L',
+      'Case / Bayonet Ring': 'Stainless Steel 304, optional 316L',
+      'Window': 'Toughened glass, optional Safety Glass, acrylic glass',
+      'Dial': 'Aluminium, black markings on white background, others on request',
+      'Pointer': 'Aluminium, black (optional micrometre adjustment) and MRP red Pointer',
+      'Movement': 'Stainless Steel'
+    },
+    permissibleSpecs: {
+      'Ambient Temperature': '-25 … 60 °C',
+      'Medium Temperature': 'Max. 200 °C (dry), Max. 100 °C (for liquid filled)',
+      'Storage Temperature': '-40 … 60 °C',
+      'Temperature Effect': 'Max. 0.3% / 10 K'
     }
   },
   {
     id: 'bmt-gas',
     page: 'Brochure P.11',
     category: 'specialty',
+    categoryLabel: 'Temp & Low Pressure',
     type: 'capillary',
-    image: 'BMT & Gas Filled Gauge.png',
-    name: 'BMT & Gas Filled Gauge',
+    image: 'images/BMT & Gas Filled Gauge Gas Filled Pressure Gau ge.png',
+    name: 'BMT & Gas Filled Pressure Gauge',
     accuracy: 'Class 1.0 (1.0% F.S.)',
     dials: '63, 100, 150 mm',
     protection: 'IP65',
-    summary: 'Vibration-resistant BMT & Gas-filled temperature/pressure gauge with SS 316L stem & capillary for pumps, compressors, and machinery.',
-    specs: {
-      'Dial Size (mm)': '63, 100, 150',
-      'Construction': 'Snap action bayonet ring, optional solid front',
-      'Stem & Capillary': 'Stainless Steel 316L',
-      'Wetted Material': 'SS 316 connection, SS 304/316L case',
-      'Filling Liquids': 'Glycerine, Gas and optional',
-      'Permissible Temp': 'Ambient: -25…60°C | Medium: Max. 100°C'
+    summary: 'Vibration-resistant BMT and Gas-Filled temperature & pressure gauges built with SS 316L stem & capillary for pumps, compressors, reactors, and process machinery.',
+    features: [
+      'High accuracy & reliability with robust stainless-steel construction',
+      'Excellent readability and stability under heavy vibration',
+      'Protects internal mechanism from moisture & dust (IP65)',
+      'Wide temperature & pressure ranges with clear anti-parallax dial',
+      'Overload protection and long service life',
+      'Optional SS304 / SS316 wetted parts and stainless-steel case',
+      'Suitable for pumps, compressors, and industrial machinery'
+    ],
+    generalSpecs: {
+      'Dial Size in mm': '63, 100, 150',
+      'Construction': 'Open front cylindrical case with snap action bayonet ring, optional solid front',
+      'Process Connection': '1/4", 3/8", 1/2" BSP / NPT (M), M20x1.5 (M) — Others on request',
+      'Connection Location': 'Lower, back',
+      'Accuracy': 'Class 1.0 (1.0% F.S.)',
+      'Protection According': 'IP65',
+      'Filling Liquids': 'Glycerine, gas and optional',
+      'Mounting': 'Standard stem, optional panel, bracket, surface or others on request'
+    },
+    materialSpecs: {
+      'Pressure Connection': 'Stainless Steel 316',
+      'Stem and Capillary': 'Stainless Steel 316L',
+      'Case / Bayonet Ring': 'Stainless Steel 304, optional 316L',
+      'Window': 'Instrument glass, optional laminated Safety Glass, acrylic glass',
+      'Dial': 'Aluminium, black markings on white GL material, with polished mirror band',
+      'Pointer': 'Aluminium, black knife edge, optional micrometre adjustment, others on request',
+      'Movement': 'Brass and Stainless Steel 304',
+      'Adapter': 'Steel 304'
+    },
+    permissibleSpecs: {
+      'Ambient Temperature': '-25 … 60 °C',
+      'Medium Temperature': 'Max. 100 °C',
+      'Storage Temperature': '-40 … 60 °C',
+      'Temperature Effect': 'Max. 0.3% / 10 K'
     }
   },
   {
     id: 'capsule',
     page: 'Brochure P.12',
     category: 'specialty',
+    categoryLabel: 'Temp & Low Pressure',
     type: 'dial-ss',
+    image: 'images/Capsule Gauge.png',
     name: 'Capsule Gauge',
     accuracy: 'Class 2.0 (2.5% F.S.)',
     dials: '63, 100, 150 mm',
     protection: 'IP54 / Opt. IP65',
-    summary: 'High-sensitivity capsule-type sensing element designed for ultra-low gas, air, and differential pressure (mbar / mmWC).',
-    specs: {
-      'Dial Size (mm)': '63, 100, 150',
-      'Construction': 'Open front cylindrical case, optional blow-out disc',
-      'Process Connection': '1/4", 3/8", 1/2" BSP/NPT (M), DIN/ANSI Flange',
-      'Wetted Material': 'SS 316 / 316L, optional PTFE lined & protected',
-      'Application': 'Low-pressure gas, air, and draft measurement'
-    }
+    summary: 'High-sensitivity capsule-type sensing instrument engineered for ultra-low mbar and mmWC gas, air, draft, and differential-pressure measurement with quick pointer response.',
+    features: [
+      'High sensitivity for low-pressure measurement',
+      'Suitable for measuring gas and air pressure',
+      'Capsule-type sensing element',
+      'Excellent accuracy and repeatability',
+      'Quick and smooth pointer response',
+      'Suitable for low-pressure and differential-pressure applications',
+      'Low maintenance and long service life'
+    ],
+    generalSpecs: {
+      'Dial Size in mm': '63, 100, 150',
+      'Construction': 'Open front cylindrical case, optional with blow-out disc at the back',
+      'Process Connection': '1/4", 3/8", 1/2" BSP / NPT (M), M20x1.5 (M) | Direct flange as per DIN/ANSI — Others on request',
+      'Connection Location': 'Lower',
+      'Accuracy': 'Class 2.0 (2.5% F.S.)',
+      'Protection According': 'IP54, Optional IP65',
+      'Mounting': 'Standard Diaphragm'
+    },
+    materialSpecs: {
+      'Process Connection': 'Stainless Steel 316, optional Stainless Steel 316L, PTFE lined',
+      'Diaphragm': 'Stainless Steel 316L, optional PTFE protected',
+      'Case / Bayonet Ring': 'Stainless Steel 304, optional 316L',
+      'Window': 'Instrument glass, optional laminated safety glass',
+      'Dial': 'Aluminium, black markings on white background',
+      'Pointer': 'Aluminium, black, optional micrometre adjustment',
+      'Movement': 'Stainless Steel 304'
+    },
+    permissibleSpecs: null
   },
   {
     id: 'triclover',
     page: 'Brochure P.13',
     category: 'diaphragm',
+    categoryLabel: 'Diaphragm & Sanitary',
     type: 'triclover',
-    image: 'triclover.png',
-    name: 'Triclover Sanitary Gauge',
+    image: 'images/Triclover Gauge.png',
+    name: 'Triclover Gauge',
     accuracy: 'Class 1.6 (1.6% F.S.)',
     dials: '63 mm',
     protection: 'IP54 / Opt. IP65',
-    summary: 'Hygienic Tri-Clamp (50/63) smooth-finish diaphragm gauge engineered for quick installation in pharma, food, and biotech lines.',
-    specs: {
-      'Dial Size (mm)': '63 mm',
-      'Construction': 'Open front cylindrical case, optional rear blow-out disc',
-      'Triclover Flange': '50 / 63 and other sanitary flanges',
-      'Process Connection': '1/4", 1/8", 3/8" BSP or Tri-Clamp (Bottom)',
-      'Wetted Material': 'SS 316L diaphragm, optional PTFE protected'
-    }
+    summary: 'Hygienic 63 mm Tri-Clamp (50/63 flange) diaphragm pressure gauge with crevice-free smooth stainless-steel finish for rapid installation in pharma, biotech, and food lines.',
+    features: [
+      'Tri-Clamp connection for quick installation',
+      'Available in various pressure ranges',
+      'High accuracy and reliable pressure measurement',
+      'Smooth surface finish for hygienic applications',
+      'Robust construction for industrial use'
+    ],
+    generalSpecs: {
+      'Dial Size in mm': '63',
+      'Construction': 'Open front cylindrical case, optional with blow-out disc at the back',
+      'Process Connection': '1/4", 1/8", 3/8" BSP — Others on request',
+      'Connection Location': 'Bottom',
+      'Accuracy': 'Class 1.6 (1.6% F.S.)',
+      'Protection According': 'IP54, Optional IP65',
+      'Mounting': 'Standard stem or Triclover'
+    },
+    materialSpecs: {
+      'Process Connection': 'Stainless Steel 316, optional Stainless Steel 316L',
+      'Diaphragm': 'Stainless Steel 316L, optional PTFE protected',
+      'Case / Bayonet Ring': 'Stainless Steel 304, optional 316L',
+      'Window': 'Instrument glass, optional laminated safety glass',
+      'Dial': 'Aluminium, black markings on white background',
+      'Pointer': 'Aluminium, black, optional micrometre adjustment',
+      'Movement': 'Stainless Steel 304',
+      'Triclover Flange': '50 / 63 and other sanitary flanges'
+    },
+    permissibleSpecs: null
   },
   {
     id: 'magnehelic',
     page: 'Brochure P.14',
     category: 'specialty',
+    categoryLabel: 'Temp & Low Pressure',
     type: 'magnehelic',
-    name: 'Magnehelic Differential Gauge',
+    image: 'images/Magnehelic gauge.png',
+    name: 'Magnehelic Gauge',
     accuracy: 'Class 2.0 (2.5% F.S.)',
     dials: '100 mm',
     protection: 'IP54 / Opt. IP65',
-    summary: 'Low-friction magnetic-helix differential pressure gauge for cleanrooms, HVAC ducts, and non-corrosive air/gas filtration.',
-    specs: {
-      'Dial Size (mm)': '100 mm',
-      'Construction': 'Open front cylindrical case, low-friction movement',
-      'Process Connection': '1/4", 3/8", 1/2" BSP — Lower back',
-      'Wetted Material': 'SS 316 optional 316L',
-      'Application': 'Low differential pressure without external power'
-    }
+    summary: 'Low-friction magnetic-helix differential pressure gauge delivering direct visual readings without external power for cleanrooms, HVAC ducts, filters, and non-corrosive gases.',
+    features: [
+      'Measures low differential pressure',
+      'High sensitivity and accuracy',
+      'Direct pressure reading without external power',
+      'Excellent performance for air and non-corrosive gases',
+      'Low-friction movement for stable readings',
+      'Robust and compact construction',
+      'Good resistance to vibration',
+      'Available in multiple pressure ranges',
+      'Long service life'
+    ],
+    generalSpecs: {
+      'Dial Size in mm': '100',
+      'Construction': 'Open front cylindrical case',
+      'Process Connection': '1/4", 3/8", 1/2" BSP — Others on request',
+      'Connection Location': 'Lower, back',
+      'Accuracy': 'Class 2.0 (2.5% F.S.)',
+      'Protection According': 'IP54, Optional IP65',
+      'Mounting': 'Standard stem / back'
+    },
+    materialSpecs: {
+      'Process Connection': 'Stainless Steel 316, optional Stainless Steel 316L',
+      'Case / Bayonet Ring': 'Stainless Steel 304, optional 316L',
+      'Window': 'Instrument glass, optional laminated safety glass',
+      'Dial': 'Aluminium, black markings on white background',
+      'Pointer': 'Aluminium, black, optional micrometre adjustment',
+      'Movement': 'Stainless Steel 304'
+    },
+    permissibleSpecs: null
   },
   {
     id: 'compact-sealed',
     page: 'Brochure P.15',
     category: 'diaphragm',
+    categoryLabel: 'Diaphragm & Sanitary',
     type: 'flanged',
+    image: 'images/Compact Sealed Gauge.png',
     name: 'Compact Sealed Gauge',
     accuracy: 'Class 1.6 (1.6% F.S.)',
     dials: '100, 150 mm',
     protection: 'IP54 / Opt. IP65',
-    summary: 'Space-saving compact diaphragm-sealed pressure gauge for corrosive chemical lines with stem or DIN/ANSI flange mounting.',
-    specs: {
-      'Dial Size (mm)': '100, 150',
-      'Construction': 'Open front cylindrical case, optional blow-out disc',
-      'Flange Standard': '1/2" to 4" NB ANSI B16.5, DIN / BS Flange',
-      'Wetted Material': 'SS 316 / 316L, optional PTFE lined & protected',
-      'Overload Protection': '130% usable to full scale'
-    }
+    summary: 'Compact diaphragm-sealed pressure gauge designed for corrosive process lines with optional PTFE lining and standard stem or ANSI/DIN flange mounting.',
+    features: [
+      'Stainless steel construction',
+      'Suitable for corrosive environments',
+      'Protection IP54 (Optional IP65)',
+      'Usable to full scale',
+      'Overload protection 130%'
+    ],
+    generalSpecs: {
+      'Dial Size in mm': '100, 150',
+      'Construction': 'Open front cylindrical case, optional with blow-out disc at the back',
+      'Process Connection': '1/4", 3/8", 1/2" BSP / NPT (M), M20x1.5 (M) | Direct flange as per DIN/ANSI — Others on request',
+      'Connection Location': 'Lower, back',
+      'Accuracy': 'Class 1.6 (1.6% F.S.)',
+      'Protection According': 'IP54, Optional IP65',
+      'Mounting': 'Standard stem or flange'
+    },
+    materialSpecs: {
+      'Process Connection': 'Stainless Steel 316, optional Stainless Steel 316L, PTFE lined',
+      'Diaphragm': 'Stainless Steel 316L, optional PTFE protected',
+      'Case / Bayonet Ring': 'Stainless Steel 304, optional 316L',
+      'Window': 'Instrument glass, optional laminated safety glass',
+      'Dial': 'Aluminium, black markings on white background',
+      'Pointer': 'Aluminium, black, optional micrometre adjustment',
+      'Movement': 'Stainless Steel 304',
+      'Flange': '1/2" to 4" NB ANSI B16.5 DIN/BS Flange and other on request'
+    },
+    permissibleSpecs: null
   }
 ];
 
@@ -327,60 +675,167 @@ function renderGaugeSvg(type) {
     </svg>`;
 }
 
-// Render 6 Curated Flagship Signature Series on Homepage
-const FLAGSHIP_IDS = ['industrial', 'master', 'chemical-diaphragm', 'digital', 'triclover', 'bmt-gas'];
+// Render Unique 14-Series Instrument Pedestal Showcase
 const catalogGrid = document.getElementById('catalogGrid');
-function renderCatalog() {
-  const list = PRODUCTS.filter(p => FLAGSHIP_IDS.includes(p.id));
-  catalogGrid.innerHTML = list.map(p => `
-    <article class="flagship-card" data-category="${p.category}">
-      <div class="flagship-badge-row">
-        <span class="flagship-tag">${p.page}</span>
-        <span class="gauge-class-tag">${p.accuracy}</span>
-      </div>
-      <div class="gauge-visual">
-        ${p.image
-          ? `<img class="catalog-product-image" src="${p.image}" alt="${p.name}" loading="lazy" />`
-          : renderGaugeSvg(p.type)}
-      </div>
-      <h3>${p.name}</h3>
-      <p class="gauge-summary">${p.summary}</p>
-      <div class="gauge-mini-specs">
-        <div class="mini-spec-item">
-          <span>DIAL SIZES</span>
-          <strong>${p.dials}</strong>
+const productCountPill = document.getElementById('productCountPill');
+const filterBtns = document.querySelectorAll('#filterBar .filter-btn');
+const categorySelect = document.getElementById('categorySelect');
+
+const CATEGORY_META = {
+  all: {
+    badge: 'All Series',
+    kicker: 'COMPLETE PORTFOLIO',
+    title: 'All Engineered Pressure & Temperature Series',
+    desc: 'Showing all 14 DULUX™ industrial, sanitary diaphragm, digital, and low-pressure series.'
+  },
+  industrial: {
+    badge: 'Industrial & Master',
+    kicker: 'CORE PRESSURE & MASTER SERIES',
+    title: 'Industrial, Commercial & Master Test Gauges',
+    desc: 'Heavy-duty SS316/Brass Bourdon gauges, Class 0.25 Master Test instruments, and Maximum Reading Pointer (MRP) models.'
+  },
+  diaphragm: {
+    badge: 'Diaphragm & Sanitary',
+    kicker: 'CORROSIVE & HYGIENIC PROCESS SERIES',
+    title: 'Diaphragm Sealed, Flange, SMS & Triclover Gauges',
+    desc: 'PTFE-lined chemical seals, compact flange gauges, Tri-Clamp 50/63, and sanitary Homogenizer unit gauges.'
+  },
+  digital: {
+    badge: 'Digital & Contact',
+    kicker: 'ELECTRONIC & SWITCHING SERIES',
+    title: 'Digital LCD & Electric Contact Pressure Gauges',
+    desc: '5-digit backlit ±0.1% digital piezoresistive gauges and adjustable set-point electric contact alarm gauges.'
+  },
+  specialty: {
+    badge: 'Temp & Low Pressure',
+    kicker: 'TEMPERATURE, mbar & DIFFERENTIAL SERIES',
+    title: 'BMT Gas-Filled, Capsule & Magnehelic Gauges',
+    desc: 'Stem & capillary BMT/gas gauges, low-pressure mbar/mmWC capsule gauges, and cleanroom Magnehelic differential gauges.'
+  }
+};
+
+function buildProductCardHtml(p, isWide = false) {
+  const num = String(PRODUCTS.indexOf(p) + 1).padStart(2, '0');
+  const imgSrc = p.image ? encodeURI(p.image) : '';
+  const itemCat = p.categoryLabel || (CATEGORY_META[p.category] ? CATEGORY_META[p.category].badge : p.category);
+  return `
+    <article class="dulux-card ${isWide ? 'dulux-card--wide' : ''}" data-category="${p.category}">
+      <div class="dulux-card-visual-wrap">
+        <div class="dulux-card-telemetry">
+          <span class="dulux-index">NO. ${num}</span>
+          <span class="dulux-acc-pill">${p.accuracy}</span>
         </div>
-        <div class="mini-spec-item">
-          <span>PROTECTION</span>
-          <strong>${p.protection}</strong>
+        <div class="dulux-pedestal">
+          ${imgSrc
+            ? `<img src="${imgSrc}" alt="${p.name}" loading="lazy" />`
+            : renderGaugeSvg(p.type)}
         </div>
       </div>
-      <div class="gauge-card-actions">
-        <button type="button" class="btn-card" onclick="openSpecModal('${p.id}')">Technical Datasheet</button>
-        <button type="button" class="btn-card-quote" onclick="selectForQuote('${p.name}')">Quote</button>
+      <div class="dulux-card-content">
+        <span class="dulux-category-badge">${itemCat}</span>
+        ${isWide ? `<div class="dulux-card-telemetry" style="margin-bottom:10px;"><span class="dulux-index">${p.page}</span><span class="dulux-acc-pill">${p.protection}</span></div>` : ''}
+        <h3>${p.name}</h3>
+        <p class="dulux-card-desc">${p.summary}</p>
+        <div class="dulux-spec-chips">
+          <div class="dulux-spec-chip">
+            <span>Dial Size</span>
+            <strong>${p.dials}</strong>
+          </div>
+          <div class="dulux-spec-chip">
+            <span>Protection</span>
+            <strong>${p.protection}</strong>
+          </div>
+        </div>
+        <div class="dulux-card-actions">
+          <a href="${PRODUCT_SLUGS[p.id] || 'index.html#catalog'}" class="btn-product-details">
+            <span>Product Details</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <button type="button" class="btn-product-quote" onclick="selectForQuote('${p.name}')">Quote</button>
+        </div>
       </div>
     </article>
-  `).join('');
+  `;
 }
 
-// Mega Menu & Footer category links -> switch Spotlight Explorer
-document.querySelectorAll('[data-filter]').forEach(el => {
-  el.addEventListener('click', () => {
-    const map = {
-      industrial: 'industrial-gauges',
-      diaphragm: 'diaphragm-gauges',
-      digital: 'transmitters',
-      specialty: 'low-pressure'
-    };
-    const targetId = map[el.dataset.filter];
-    if (targetId) {
-      const tab = document.querySelector(`.range-tab[data-range="${targetId}"]`);
-      if (tab) tab.click();
+function renderCatalog(filter = 'all') {
+  const safeFilter = CATEGORY_META[filter] ? filter : 'all';
+  const meta = CATEGORY_META[safeFilter];
+
+  filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === safeFilter));
+  if (categorySelect) categorySelect.value = safeFilter;
+  document.querySelectorAll('.mega-cat-link').forEach(link => {
+    link.classList.toggle('active', link.dataset.filter === safeFilter);
+  });
+
+  const catKicker = document.getElementById('activeCategoryKicker');
+  const catTitle = document.getElementById('activeCategoryTitle');
+  const catDesc = document.getElementById('activeCategoryDesc');
+  if (catKicker) catKicker.textContent = meta.kicker;
+  if (catTitle) catTitle.textContent = meta.title;
+  if (catDesc) catDesc.textContent = meta.desc;
+
+  if (!catalogGrid) return;
+  const list = safeFilter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === safeFilter);
+  if (productCountPill) {
+    productCountPill.textContent = `Showing ${list.length} Instrument${list.length === 1 ? '' : 's'}`;
+  }
+  catalogGrid.innerHTML = list.map(p => buildProductCardHtml(p, safeFilter === 'all' && p.wide)).join('');
+}
+
+function applyCategoryFilter(filter, productId) {
+  renderCatalog(filter);
+  const onProductsPage = /products\.html/i.test(window.location.pathname);
+  if (onProductsPage && window.history && window.history.replaceState) {
+    const nextUrl = new URL(window.location.href);
+    if (filter && filter !== 'all') {
+      nextUrl.searchParams.set('category', filter);
+    } else {
+      nextUrl.searchParams.delete('category');
     }
+    if (productId) {
+      nextUrl.searchParams.set('product', productId);
+    } else {
+      nextUrl.searchParams.delete('product');
+    }
+    window.history.replaceState({}, '', nextUrl.toString());
+  }
+  if (productId && typeof window.openSpecModal === 'function') {
+    window.openSpecModal(productId);
+  }
+}
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    applyCategoryFilter(btn.dataset.filter);
   });
 });
 
-// Technical Datasheet Modal
+if (categorySelect) {
+  categorySelect.addEventListener('change', e => {
+    applyCategoryFilter(e.target.value);
+  });
+}
+
+// Product Menu Dropdown (mobile toggle) & Footer category links
+const productNavDropdown = document.getElementById('productNavDropdown');
+const dropdownTrigger = productNavDropdown ? productNavDropdown.querySelector('.dropdown-trigger') : null;
+
+if (productNavDropdown && dropdownTrigger) {
+  dropdownTrigger.addEventListener('click', e => {
+    e.preventDefault();
+    const nextOpen = productNavDropdown.classList.toggle('open');
+    dropdownTrigger.setAttribute('aria-expanded', String(nextOpen));
+  });
+}
+
+document.querySelectorAll('.site-footer [data-filter]').forEach(el => {
+  el.addEventListener('click', () => {
+    applyCategoryFilter(el.dataset.filter);
+  });
+});
+
+// Technical Datasheet / Product Details Modal
 const specModal = document.getElementById('specModal');
 const modalBody = document.getElementById('modalBody');
 const modalClose = document.getElementById('modalClose');
@@ -388,27 +843,32 @@ const modalClose = document.getElementById('modalClose');
 window.openSpecModal = function(id) {
   const p = PRODUCTS.find(item => item.id === id);
   if (!p) return;
-  const rows = Object.entries(p.specs)
+  const specSource = Object.assign({}, p.generalSpecs || {}, p.materialSpecs || {}, p.permissibleSpecs || {});
+  const rows = Object.entries(specSource)
     .map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`)
     .join('');
+  const imgSrc = p.image ? encodeURI(p.image) : '';
   modalBody.innerHTML = `
-    <span class="section-eyebrow">${p.page} • DULUX™ TECHNICAL SPECIFICATION</span>
-    <h2 id="modalTitle" style="font-size:26px;margin-bottom:8px;">${p.name}</h2>
-    <p style="color:#475569;margin-top:0;">${p.summary}</p>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:20px;align-items:center;margin-bottom:14px;">
+      <div>
+        <span class="section-eyebrow">${p.page} • DULUX™ PRODUCT DETAILS</span>
+        <h2 id="modalTitle" style="font-size:24px;margin-bottom:8px;">${p.name}</h2>
+        <p style="color:#475569;margin:0;">${p.summary}</p>
+      </div>
+      ${imgSrc ? `<div style="background:#f4f8fd;border:1px solid #dce5f2;border-radius:14px;padding:10px;display:flex;align-items:center;justify-content:center;height:148px;"><img src="${imgSrc}" alt="${p.name}" style="max-height:126px;max-width:100%;object-fit:contain;mix-blend-mode:multiply;" /></div>` : ''}
+    </div>
     <table class="spec-table">
       <tbody>
-        <tr><th>Accuracy Class</th><td><strong>${p.accuracy}</strong></td></tr>
-        <tr><th>Protection Rating</th><td>${p.protection}</td></tr>
         ${rows}
       </tbody>
     </table>
     <div style="display:flex;gap:12px;flex-wrap:wrap;">
-      <button type="button" class="btn btn-primary btn-lg" onclick="selectForQuote('${p.name}'); closeSpecModal();">
-        Request Quote for ${p.name}
-      </button>
-      <a href="AERO instruments BROCHURE design.pdf.pdf" target="_blank" class="btn btn-card" style="flex:0 0 auto;padding:14px 20px;">
-        Open Brochure PDF
+      <a href="${PRODUCT_SLUGS[p.id] || 'index.html#catalog'}" class="btn btn-primary btn-lg">
+        Full Technical Specs →
       </a>
+      <button type="button" class="btn btn-outline-blue btn-lg" onclick="selectForQuote('${p.name}'); closeSpecModal();">
+        Request Quote
+      </button>
     </div>
   `;
   specModal.classList.add('open');
@@ -422,8 +882,8 @@ window.closeSpecModal = function() {
 
 window.openCompanyModal = function() {
   modalBody.innerHTML = `
-    <span class="section-eyebrow">AERO INSTRUMENTS • OFFICIAL CORPORATE DOSSIER</span>
-    <h2 id="modalTitle" style="font-size:26px;margin-bottom:8px;">Aero Instruments (DULUX™)</h2>
+    <span class="section-eyebrow">DULUX™ • OFFICIAL CORPORATE DOSSIER</span>
+    <h2 id="modalTitle" style="font-size:26px;margin-bottom:8px;">DULUX™</h2>
     <p style="color:#475569;margin-top:0;">Leading Manufacturer and Exporter of Pressure Gauges, Diaphragm Pressure Gauges, Industrial Gauges, and Temperature Instrumentation.</p>
     <table class="spec-table">
       <tbody>
@@ -433,7 +893,6 @@ window.openCompanyModal = function() {
         <tr><th>GST Number</th><td><code>24ABLFA7996B1Z8</code></td></tr>
         <tr><th>Import Export Code (IEC)</th><td><code>ABLFA7996B</code></td></tr>
         <tr><th>Annual Turnover</th><td>1.5 – 5 Cr INR</td></tr>
-        <tr><th>Leadership</th><td>Alay Sanghavi (Owner) — +91 76000 70003<br/>Brijraj Raol — +91 95586 09669</td></tr>
         <tr><th>Factory / Regd. Office</th><td>E-15, D K Metro Estate, Nr. Sahyog Hotel, Chhatral GIDC, Chhatral - 382729, Gandhinagar, Gujarat, India</td></tr>
         <tr><th>Email &amp; Office Phone</th><td>aeroinstruments@yahoo.com • 08047634677</td></tr>
       </tbody>
@@ -451,32 +910,42 @@ window.openCompanyModal = function() {
   specModal.setAttribute('aria-hidden', 'false');
 };
 
-modalClose.addEventListener('click', closeSpecModal);
-specModal.addEventListener('click', e => { if (e.target === specModal) closeSpecModal(); });
+if (modalClose && specModal) {
+  modalClose.addEventListener('click', closeSpecModal);
+  specModal.addEventListener('click', e => { if (e.target === specModal) closeSpecModal(); });
+}
 
 const quoteModal = document.getElementById('quoteModal');
 const quoteModalClose = document.getElementById('quoteModalClose');
 window.openQuoteModal = function() {
+  if (!quoteModal) return;
   quoteModal.classList.add('open');
   quoteModal.setAttribute('aria-hidden', 'false');
   document.body.classList.add('modal-open');
 };
 window.closeQuoteModal = function() {
+  if (!quoteModal) return;
   quoteModal.classList.remove('open');
   quoteModal.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('modal-open');
 };
-quoteModalClose.addEventListener('click', closeQuoteModal);
-quoteModal.addEventListener('click', e => { if (e.target === quoteModal) closeQuoteModal(); });
+if (quoteModalClose && quoteModal) {
+  quoteModalClose.addEventListener('click', closeQuoteModal);
+  quoteModal.addEventListener('click', e => { if (e.target === quoteModal) closeQuoteModal(); });
+}
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
-    closeSpecModal();
-    closeQuoteModal();
+    if (specModal) closeSpecModal();
+    if (quoteModal) closeQuoteModal();
   }
 });
 
 window.selectForQuote = function(productName) {
   const select = document.getElementById('rfqProduct');
+  if (!select) {
+    window.location.href = `contact.html?product=${encodeURIComponent(productName || '')}`;
+    return;
+  }
   for (const opt of select.options) {
     if (opt.value.toLowerCase().includes(productName.toLowerCase().split(' ')[0])) {
       select.value = opt.value;
@@ -487,150 +956,45 @@ window.selectForQuote = function(productName) {
   document.getElementById('rfqDial').focus();
 };
 
-// Hero Live Pressure Simulator
-const simTicks = document.getElementById('simTicks');
-const simNeedle = document.getElementById('simNeedleGroup');
-const simMrp = document.getElementById('simMrpGroup');
-const pressureSlider = document.getElementById('pressureSlider');
-const simKgVal = document.getElementById('simKgVal');
-const simPsiVal = document.getElementById('simPsiVal');
-const simAccVal = document.getElementById('simAccVal');
-const simPctLabel = document.getElementById('simPctLabel');
-const simStatusBadge = document.getElementById('simStatusBadge');
-const simModelName = document.getElementById('simModelName');
-const simClassText = document.getElementById('simClassText');
-
-let currentMaxKg = 70;
-let peakPct = 42;
-
-function buildDialTicks() {
-  let html = '';
-  const totalTicks = 50;
-  for (let i = 0; i <= totalTicks; i++) {
-    const angle = -135 + (i / totalTicks) * 270;
-    const isMajor = i % 5 === 0;
-    const r1 = isMajor ? 112 : 118;
-    const r2 = 124;
-    const rad = (angle - 90) * (Math.PI / 180);
-    const x1 = 160 + r1 * Math.cos(rad);
-    const y1 = 160 + r1 * Math.sin(rad);
-    const x2 = 160 + r2 * Math.cos(rad);
-    const y2 = 160 + r2 * Math.sin(rad);
-    html += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${isMajor ? '#0f172a' : '#64748b'}" stroke-width="${isMajor ? 2.2 : 1}" />`;
-    if (i % 10 === 0) {
-      const lr = 94;
-      const lx = 160 + lr * Math.cos(rad);
-      const ly = 160 + lr * Math.sin(rad) + 4;
-      const val = Math.round((i / totalTicks) * currentMaxKg);
-      html += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" fill="#0f172a" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">${val}</text>`;
-    }
-  }
-  simTicks.innerHTML = html;
-}
-
-const simBarVal = document.getElementById('simBarVal');
-const autoSweepBtn = document.getElementById('autoSweepBtn');
-const resetMrpBtn = document.getElementById('resetMrpBtn');
-let sweepTimer = null;
-let sweepDir = 1;
-
-function updateSimulator() {
-  const pct = Number(pressureSlider.value);
-  if (pct > peakPct) peakPct = pct;
-  const clampedAngle = -135 + (Math.min(pct, 112) / 100) * 270;
-  const mrpAngle = -135 + (Math.min(peakPct, 112) / 100) * 270;
-  simNeedle.setAttribute('transform', `rotate(${clampedAngle} 160 160)`);
-  simMrp.setAttribute('transform', `rotate(${mrpAngle} 160 160)`);
-
-  const kg = (pct / 100) * currentMaxKg;
-  const psi = kg * 14.2233;
-  const bar = kg * 0.980665;
-  simKgVal.textContent = kg.toFixed(1);
-  simPsiVal.textContent = Math.round(psi);
-  if (simBarVal) simBarVal.textContent = bar.toFixed(1);
-  simPctLabel.textContent = `${pct}% F.S.`;
-
-  if (pct > 100) {
-    simStatusBadge.textContent = 'OVERLOAD ZONE';
-    simStatusBadge.classList.add('overload');
-  } else {
-    simStatusBadge.textContent = 'NOMINAL';
-    simStatusBadge.classList.remove('overload');
-  }
-}
-
-function stopSweep() {
-  if (sweepTimer) {
-    clearInterval(sweepTimer);
-    sweepTimer = null;
-    if (autoSweepBtn) {
-      autoSweepBtn.classList.remove('active');
-      autoSweepBtn.querySelector('span:last-child').textContent = 'Auto-Sweep Test';
+// Pre-select product on Contact Us page if navigated with ?product=
+const contactProductSelect = document.getElementById('contactProduct');
+if (contactProductSelect) {
+  const preProduct = new URLSearchParams(window.location.search).get('product');
+  if (preProduct) {
+    for (const opt of contactProductSelect.options) {
+      if (opt.value.toLowerCase().includes(preProduct.toLowerCase().split(' ')[0])) {
+        contactProductSelect.value = opt.value;
+        break;
+      }
     }
   }
 }
-
-document.querySelectorAll('.sim-preset-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    stopSweep();
-    pressureSlider.value = btn.dataset.pct;
-    updateSimulator();
-  });
-});
-
-if (autoSweepBtn) {
-  autoSweepBtn.addEventListener('click', () => {
-    if (sweepTimer) {
-      stopSweep();
-      return;
-    }
-    autoSweepBtn.classList.add('active');
-    autoSweepBtn.querySelector('span:last-child').textContent = 'Stop Sweep';
-    sweepTimer = setInterval(() => {
-      let val = Number(pressureSlider.value) + sweepDir * 2;
-      if (val >= 118) { val = 118; sweepDir = -1; }
-      if (val <= 0) { val = 0; sweepDir = 1; }
-      pressureSlider.value = val;
-      updateSimulator();
-    }, 45);
-  });
-}
-
-if (resetMrpBtn) {
-  resetMrpBtn.addEventListener('click', () => {
-    peakPct = Number(pressureSlider.value);
-    updateSimulator();
-  });
-}
-
-document.querySelectorAll('.mode-tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
-    tab.classList.add('active');
-    currentMaxKg = Number(tab.dataset.max);
-    simAccVal.textContent = `±${tab.dataset.class}%`;
-    simModelName.textContent = tab.dataset.name;
-    simClassText.textContent = `CL ${tab.dataset.class} • EN 837-1`;
-    peakPct = Number(pressureSlider.value);
-    buildDialTicks();
-    updateSimulator();
-  });
-});
-
-pressureSlider.addEventListener('input', () => {
-  stopSweep();
-  updateSimulator();
-});
 
 // RFQ Form Handler
-document.getElementById('rfqForm').addEventListener('submit', e => {
-  e.preventDefault();
-  const product = document.getElementById('rfqProduct').value;
-  const name = document.getElementById('rfqName').value.trim();
-  const feedback = document.getElementById('formFeedback');
-  feedback.textContent = `Thank you, ${name}. Your enquiry for ${product} is ready — call +91 76000 70003 or email aeroinstruments@yahoo.com for immediate dispatch.`;
-  e.target.reset();
-});
+const rfqForm = document.getElementById('rfqForm');
+if (rfqForm) {
+  rfqForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const product = document.getElementById('rfqProduct').value;
+    const name = document.getElementById('rfqName').value.trim();
+    const feedback = document.getElementById('formFeedback');
+    feedback.textContent = `Thank you, ${name}. Your enquiry for ${product} is ready — call 08047634677 or email aeroinstruments@yahoo.com for immediate dispatch.`;
+    e.target.reset();
+  });
+}
+
+// Contact Us Page Form Handler
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+  contactForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const product = document.getElementById('contactProduct').value;
+    const name = document.getElementById('contactName').value.trim();
+    const feedback = document.getElementById('contactFeedback');
+    feedback.textContent = `Thank you, ${name}. Your enquiry for ${product} has been received — call 08047634677 or email aeroinstruments@yahoo.com for immediate assistance.`;
+    e.target.reset();
+  });
+}
 
 // Sticky Header & Mobile Menu
 const siteHeader = document.getElementById('siteHeader');
@@ -643,10 +1007,25 @@ const mainNav = document.getElementById('mainNav');
 const closeMobileMenu = () => {
   mainNav.classList.remove('mobile-open');
   mobileToggle.setAttribute('aria-expanded', 'false');
+  if (productNavDropdown) {
+    productNavDropdown.classList.remove('open');
+    if (dropdownTrigger) dropdownTrigger.setAttribute('aria-expanded', 'false');
+  }
 };
 mobileToggle.setAttribute('aria-expanded', 'false');
-mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMobileMenu));
+mainNav.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    if (link.classList.contains('dropdown-trigger')) {
+      return;
+    }
+    closeMobileMenu();
+  });
+});
 document.addEventListener('click', event => {
+  if (productNavDropdown && productNavDropdown.classList.contains('open') && !productNavDropdown.contains(event.target)) {
+    productNavDropdown.classList.remove('open');
+    if (dropdownTrigger) dropdownTrigger.setAttribute('aria-expanded', 'false');
+  }
   if (mainNav.classList.contains('mobile-open') && !siteHeader.contains(event.target)) {
     closeMobileMenu();
   }
@@ -871,25 +1250,12 @@ function initRangeExplorer() {
   renderSpotlight(PRODUCT_RANGES[0].id);
 }
 
-// Industries Photo Cards Grid + Sector Modal (04B / Industries We Serve)
+// Industries Portrait Carousel + Sector Modal (04 / Serving Diverse Industrial Sectors)
 const SECTORS = [
   {
     num: '01',
-    code: '01 / CHEMICAL & PETROCHEMICAL',
-    title: 'Chemical & Petrochemical',
-    tag: 'PTFE & SS 316L Seals',
-    image: 'images/industries/chemincallll.png',
-    desc: 'Engineered with PTFE-lined diaphragm seals, SS 316L wetted parts, and TIG-welded socket-case joints to resist corrosive acids, solvents, and crystallizing slurries.',
-    wetted: 'SS 316L / Monel / PTFE',
-    standard: 'ANSI B16.5 / DIN Flange',
-    protection: 'IP65 / IP66 / IP67',
-    models: ['chemical-diaphragm', 'compact-sealed', 'industrial'],
-    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/></svg>`
-  },
-  {
-    num: '02',
-    code: '02 / PHARMACEUTICAL & BIOTECH',
-    title: 'Pharmaceutical & Biotech',
+    code: 'PHARMACEUTICALS & BIOTECH',
+    title: 'Pharmaceuticals',
     tag: 'Tri-Clamp & Cleanroom',
     image: 'images/industries/pharmasueticaks.png',
     desc: 'Hygienic Triclover 50/63 gauges with smooth crevice-free surface finish alongside Magnehelic differential gauges for sterile cleanroom pressure cascades.',
@@ -897,38 +1263,38 @@ const SECTORS = [
     standard: 'Tri-Clamp 50/63 • CIP/SIP',
     protection: 'IP65 Washdown',
     models: ['triclover', 'magnehelic', 'digital'],
-    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>`
+    icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/></svg>`
+  },
+  {
+    num: '02',
+    code: 'FOOD, BEVERAGE & DAIRY',
+    title: 'Food & Beverage',
+    tag: 'Sanitary Homogenizers',
+    image: 'images/industries/dairy.png',
+    desc: 'Purpose-built Homogenizer Unit and Triclover diaphragm gauges engineered to withstand intense high-pressure pulsation spikes and daily sanitary washdowns.',
+    wetted: 'SS 316L Diaphragm',
+    standard: 'Homogenizer & Tri-Clamp',
+    protection: '130% Overload • IP65',
+    models: ['homogenizer', 'triclover'],
+    icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>`
   },
   {
     num: '03',
-    code: '03 / DAIRY & HOMOGENIZERS',
-    title: 'Dairy & Homogenizers',
-    tag: 'Sanitary High-Pressure',
-    image: 'images/industries/dairy.png',
-    desc: 'Purpose-built Homogenizer Unit diaphragm gauges engineered to withstand intense high-pressure pulsation spikes and daily sanitary washdowns.',
-    wetted: 'SS 316L Diaphragm',
-    standard: 'Standard Homogenizer Unit',
-    protection: '130% Overload • IP65',
-    models: ['homogenizer', 'triclover'],
-    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`
+    code: 'CHEMICAL & PETROCHEMICAL',
+    title: 'Chemical',
+    tag: 'PTFE & SS 316L Seals',
+    image: 'images/industries/chemincallll.png',
+    desc: 'Engineered with PTFE-lined diaphragm seals, SS 316L wetted parts, and TIG-welded socket-case joints to resist corrosive acids, solvents, and slurries.',
+    wetted: 'SS 316L / Monel / PTFE',
+    standard: 'ANSI B16.5 / DIN Flange',
+    protection: 'IP65 / IP66 / IP67',
+    models: ['chemical-diaphragm', 'compact-sealed', 'industrial'],
+    icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><circle cx="12" cy="12" r="3"/></svg>`
   },
   {
     num: '04',
-    code: '04 / HVAC, CLEANROOMS & GASES',
-    title: 'HVAC, Cleanrooms & Gases',
-    tag: 'mbar / mmWC & Gas Dials',
-    image: 'images/industries/hvac.png',
-    desc: 'High-sensitivity Capsule (mbar/mmWC) and Magnehelic low-differential gauges plus oil-free Oxygen, Acetylene, Freon, and Ammonia service instruments.',
-    wetted: 'SS 316L / Brass Oil-Free',
-    standard: 'mbar / mmWC / Gas Scales',
-    protection: 'Class 2.0 • IP54 / IP65',
-    models: ['capsule', 'magnehelic'],
-    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>`
-  },
-  {
-    num: '05',
-    code: '05 / PUMPS, COMPRESSORS & POWER',
-    title: 'Pumps, Compressors & Power',
+    code: 'OIL, GAS & POWER PLANTS',
+    title: 'Oil, Gas & Power',
     tag: 'Glycerine & Syphon Rated',
     image: 'images/industries/pumps.png',
     desc: 'Glycerine-damped Industrial, MRP, and Electric Contact gauges paired with SS Syphon tubes to eliminate steam thermal shock and hydraulic vibration.',
@@ -936,12 +1302,25 @@ const SECTORS = [
     standard: 'EN 837-1 • 130% Overload',
     protection: 'IP65 / IP67 • Blow-Out Disc',
     models: ['industrial', 'mrp', 'electric-contact', 'bmt-gas'],
-    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>`
+    icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>`
+  },
+  {
+    num: '05',
+    code: 'HVAC, WATER & CLEANROOMS',
+    title: 'HVAC & Utilities',
+    tag: 'mbar / mmWC & Gas Dials',
+    image: 'images/industries/hvac.png',
+    desc: 'High-sensitivity Capsule (mbar/mmWC) and Magnehelic low-differential gauges plus oil-free Oxygen, Acetylene, Freon, and Ammonia service instruments.',
+    wetted: 'SS 316L / Brass Oil-Free',
+    standard: 'mbar / mmWC / Gas Scales',
+    protection: 'Class 2.0 • IP54 / IP65',
+    models: ['capsule', 'magnehelic'],
+    icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`
   },
   {
     num: '06',
-    code: '06 / CALIBRATION & TESTING LABS',
-    title: 'Calibration & Testing Labs',
+    code: 'CALIBRATION & TESTING LABS',
+    title: 'Calibration Labs',
     tag: 'Class 0.25 & ±0.1% Digital',
     image: 'images/industries/calibration.png',
     desc: 'Reference-grade Class 0.25 Master Test gauges with mirror-band parallax-free dials and ±0.1% Digital Peak-Hold gauges for QA verification benches.',
@@ -949,7 +1328,7 @@ const SECTORS = [
     standard: 'Class 0.25 & ±0.1% F.S.',
     protection: '150% F.S. Digital Overload',
     models: ['master', 'digital'],
-    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>`
+    icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>`
   }
 ];
 
@@ -984,74 +1363,74 @@ window.openSectorModal = function(num) {
 };
 
 function initSectorGrid() {
-  const grid = document.getElementById('sectorShowcase');
-  if (!grid) return;
+  const track = document.getElementById('sectorShowcase');
+  if (!track) return;
 
-  const first = SECTORS[0];
-  grid.innerHTML = `
-    <div class="sector-showcase-visual">
-      <img class="sector-showcase-image" id="sectorShowcaseImage" src="${first.image}" alt="${first.title}" />
-      <div class="sector-showcase-overlay"></div>
-      <div class="sector-showcase-caption">
-        <span class="sector-showcase-code" id="sectorShowcaseCode">INDUSTRIES WE SERVE</span>
-        <h3 id="sectorShowcaseTitle">${first.title}</h3>
-        <button class="sector-showcase-action" id="sectorShowcaseAction" type="button">Explore Industry <b>→</b></button>
+  const loopItems = [...SECTORS, ...SECTORS];
+  track.innerHTML = loopItems.map(s => `
+    <article class="sector-portrait-card" onclick="openSectorModal('${s.num}')" tabindex="0" role="button" aria-label="Explore ${s.title}">
+      <img src="${s.image}" alt="${s.title}" loading="lazy" />
+      <div class="sector-portrait-overlay"></div>
+      <div class="sector-portrait-meta">
+        <span class="sector-portrait-icon">${s.icon}</span>
+        <h3>${s.title}</h3>
       </div>
-    </div>
-    <div class="sector-category-list" role="tablist" aria-label="Industries we serve">
-      ${SECTORS.map(s => `
-        <button class="sector-category-item${s.num === first.num ? ' active' : ''}" type="button" role="tab" aria-selected="${s.num === first.num}" data-sector-select="${s.num}">
-          <span class="sector-category-number">${s.num}</span>
-          <span class="sector-category-name">${s.title}</span>
-          <span class="sector-category-arrow" aria-hidden="true">↗</span>
-        </button>
-      `).join('')}
-    </div>
-  `;
+    </article>
+  `).join('');
 
-  const action = document.getElementById('sectorShowcaseAction');
-  const categoryButtons = grid.querySelectorAll('[data-sector-select]');
-  categoryButtons.forEach(button => {
-    const activateSector = () => selectSector(button.dataset.sectorSelect);
-    button.addEventListener('click', activateSector);
-    button.addEventListener('pointerenter', activateSector);
-    button.addEventListener('focus', activateSector);
+  track.querySelectorAll('.sector-portrait-card').forEach((card, idx) => {
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openSectorModal(SECTORS[idx % SECTORS.length].num);
+      }
+    });
   });
 
-  let sectorSwapTimer;
-  window.selectSector = function(num) {
-    const sector = SECTORS.find(item => item.num === num);
-    if (!sector) return;
+  // Seamless continuous right-to-left auto-scroll
+  let isPaused = false;
+  let lastTime = 0;
+  const speedPxPerSec = 46;
 
-    const image = document.getElementById('sectorShowcaseImage');
-    const code = document.getElementById('sectorShowcaseCode');
-    const title = document.getElementById('sectorShowcaseTitle');
-    if (!image || !code || !title) return;
-
-    window.clearTimeout(sectorSwapTimer);
-    image.classList.add('is-changing');
-    sectorSwapTimer = window.setTimeout(() => {
-      image.src = sector.image;
-      image.alt = sector.title;
-      code.textContent = 'INDUSTRIES WE SERVE';
-      title.textContent = sector.title;
-      image.classList.remove('is-changing');
-    }, 160);
-
-    categoryButtons.forEach(button => {
-      const isActive = button.dataset.sectorSelect === sector.num;
-      button.classList.toggle('active', isActive);
-      button.setAttribute('aria-selected', String(isActive));
-    });
-    action.onclick = () => openSectorModal(sector.num);
+  const stepScroll = now => {
+    const halfWidth = track.scrollWidth / 2;
+    if (!isPaused && halfWidth > 0 && lastTime) {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      track.scrollLeft += speedPxPerSec * dt;
+      if (track.scrollLeft >= halfWidth) {
+        track.scrollLeft -= halfWidth;
+      }
+    }
+    lastTime = now;
+    requestAnimationFrame(stepScroll);
   };
 
-  action.onclick = () => openSectorModal(first.num);
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    requestAnimationFrame(stepScroll);
+  }
+
+  track.addEventListener('mouseenter', () => { isPaused = true; });
+  track.addEventListener('mouseleave', () => { isPaused = false; lastTime = 0; });
+  track.addEventListener('focusin', () => { isPaused = true; });
+  track.addEventListener('focusout', () => { isPaused = false; lastTime = 0; });
+  track.addEventListener('touchstart', () => { isPaused = true; }, { passive: true });
+  track.addEventListener('touchend', () => { isPaused = false; lastTime = 0; }, { passive: true });
+
+  const prevBtn = document.getElementById('sectorPrevBtn');
+  const nextBtn = document.getElementById('sectorNextBtn');
+  const stepBy = dir => {
+    const card = track.querySelector('.sector-portrait-card');
+    const step = card ? card.offsetWidth + 16 : 260;
+    const halfWidth = track.scrollWidth / 2;
+    if (dir < 0 && track.scrollLeft - step <= 0) track.scrollLeft += halfWidth;
+    if (dir > 0 && track.scrollLeft + step >= halfWidth * 1.8) track.scrollLeft -= halfWidth;
+    track.scrollBy({ left: dir * step, behavior: 'smooth' });
+  };
+  if (prevBtn) prevBtn.addEventListener('click', () => stepBy(-1));
+  if (nextBtn) nextBtn.addEventListener('click', () => stepBy(1));
 }
 
 // Initialize
-buildDialTicks();
-updateSimulator();
 initRangeExplorer();
 initSectorGrid();
 renderCatalog('all');

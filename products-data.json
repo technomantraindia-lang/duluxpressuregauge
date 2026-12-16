@@ -1,0 +1,664 @@
+{
+  "brand": "DULUX™",
+  "brochure": "AERO instruments BROCHURE design.pdf.pdf",
+  "categories": [
+    {
+      "id": "industrial",
+      "name": "Industrial & Master",
+      "kicker": "CORE PRESSURE & MASTER SERIES",
+      "count": 5,
+      "description": "Heavy-duty SS316/Brass Bourdon gauges, Class 0.25 Master Test instruments, Economical SS gauges, and Maximum Reading Pointer (MRP) models."
+    },
+    {
+      "id": "diaphragm",
+      "name": "Diaphragm & Sanitary",
+      "kicker": "CORROSIVE & HYGIENIC PROCESS SERIES",
+      "count": 4,
+      "description": "Chemical Sealed, ANSI/DIN Flange, SMS, Schaffer, Compact Sealed, Triclover 50/63, and sanitary Homogenizer unit diaphragm gauges."
+    },
+    {
+      "id": "digital",
+      "name": "Digital & Contact",
+      "kicker": "ELECTRONIC & SWITCHING SERIES",
+      "count": 2,
+      "description": "5-digit Backlit LCD Digital piezoresistive pressure gauges (±0.1% F.S.) and adjustable set-point Electric Contact alarm gauges."
+    },
+    {
+      "id": "specialty",
+      "name": "Temp & Low Pressure",
+      "kicker": "TEMPERATURE, mbar & DIFFERENTIAL SERIES",
+      "count": 3,
+      "description": "Vibration-resistant BMT & Gas Filled stem/capillary gauges, low-pressure mbar/mmWC Capsule gauges, and Magnehelic differential gauges."
+    }
+  ],
+  "otherRanges": [
+    "Oxygen & Acetylene Gauges",
+    "Freon Gauges",
+    "Ammonia Gauges",
+    "Maximum Reading Pointer (MRP)",
+    "Different Type of Sealed Gauges",
+    "Custom Dial Scale Marking"
+  ],
+  "products": [
+    {
+      "id": "commercial",
+      "page": "Brochure P.02",
+      "category": "industrial",
+      "categoryLabel": "Industrial & Master",
+      "type": "dial-black",
+      "image": "images/Commercial Pressure Gauge.png",
+      "name": "Commercial Pressure Gauge",
+      "accuracy": "Class 2.5 (2.5%)",
+      "dials": "40, 50, 63, 95, 150, 250 mm",
+      "protection": "IP54",
+      "summary": "Rugged black-finished steel or optional stainless-steel case with standard dual scale (PSI & kg/cm²) and 130% overload protection for OEM & commercial utility lines.",
+      "features": [
+        "Rugged construction",
+        "Protection IP54",
+        "Overload protection 130%",
+        "Standard dial dual scale (psi, kg/cm²)",
+        "Dry configuration"
+      ],
+      "generalSpecs": {
+        "Dial Size in mm": "40, 50, 63, 95, 150, 250",
+        "Construction": "Open front with push-in ring",
+        "Process Connection": "1/8\" NPT/BSP, 1/4\" NPT/BSP (M)",
+        "Connection Location": "Lower, back",
+        "Accuracy": "Class 2.5 (2.5%)",
+        "Protection According": "IP54",
+        "Mounting": "Standard stem, optional panel, bracket, surface"
+      },
+      "materialSpecs": {
+        "Pressure Connection": "Brass, optional Stainless Steel 316",
+        "Tube": "Phosphor Bronze, optional Stainless Steel 316",
+        "Case / Ring": "Black finished steel case, optional Stainless Steel case",
+        "Window": "Instrument glass, optional polycarbonate cap",
+        "Dial": "Aluminium, black markings on white background",
+        "Pointer": "Aluminium, black",
+        "Movement": "Brass, optional Stainless Steel"
+      },
+      "permissibleSpecs": {
+        "Ambient Temperature": "-25 … 60 °C",
+        "Medium Temperature": "Max. 65 °C",
+        "Storage Temperature": "-40 … 65 °C",
+        "Temperature Effect": "Max. 0.3% / 10 K"
+      },
+      "slug": "commercial-pressure-gauge.html"
+    },
+    {
+      "id": "economical",
+      "page": "Brochure P.03",
+      "category": "industrial",
+      "categoryLabel": "Industrial & Master",
+      "type": "dial-ss",
+      "image": "images/Econ omical Pressure Gauge.png",
+      "name": "Economical Pressure Gauge",
+      "accuracy": "Class 1.6 (1.6% F.S.)",
+      "dials": "40, 50, 63, 100, 150 mm",
+      "protection": "IP65",
+      "summary": "Open-front cylindrical stainless-steel gauge with crimp-type bezel ring, SS304/316L measuring system, and dry or liquid-filled operation usable to full scale.",
+      "features": [
+        "Rugged stainless steel construction",
+        "Protection IP65",
+        "Usable to full scale",
+        "Overload protection 130%",
+        "Dry or liquid filled",
+        "Measuring system stainless steel"
+      ],
+      "generalSpecs": {
+        "Dial Size in mm": "40, 50, 63, 100, 150",
+        "Construction": "Open front cylindrical case with crimp type bezel ring",
+        "Process Connection": "1/8\", 1/4\" BSP / NPT (M) | 1/4\", 3/8\", 1/2\" BSP / NPT (M), M20x1.5 (M)",
+        "Connection Location": "Lower, back",
+        "Accuracy": "Class 1.6 (1.6% F.S.)",
+        "Protection According": "IP65",
+        "Filling Liquids": "Glycerine, silicone, halocarbon, others on request",
+        "Mounting": "Standard stem, optional panel, bracket, surface or others on request"
+      },
+      "materialSpecs": {
+        "Pressure Connection": "Stainless Steel 304, 316, 316L",
+        "Tube": "Stainless Steel 316, optional 316L",
+        "Case / Bayonet Ring": "Stainless Steel 304, optional 316L",
+        "Window": "Acrylic glass, optional laminated safety glass",
+        "Dial": "Aluminium, black markings on white background",
+        "Pointer": "Plastic, Aluminium, black",
+        "Movement": "Stainless Steel 304"
+      },
+      "permissibleSpecs": {
+        "Ambient Temperature": "-25 … 60 °C",
+        "Medium Temperature": "Max. 100 °C",
+        "Storage Temperature": "-40 … 60 °C",
+        "Temperature Effect": "Max. 0.3% / 10 K"
+      },
+      "slug": "economical-pressure-gauge.html"
+    },
+    {
+      "id": "industrial",
+      "page": "Brochure P.04",
+      "category": "industrial",
+      "categoryLabel": "Industrial & Master",
+      "type": "dial-ss",
+      "image": "images/Industrial Pressure Gauge.png",
+      "name": "Industrial Pressure Gauge",
+      "accuracy": "Class 1.0 (1% F.S.)",
+      "dials": "100, 150, 250 mm",
+      "protection": "IP65 / IP66 / IP67",
+      "summary": "Heavy-duty socket-and-case welded stainless-steel gauge with snap-action bayonet ring, rear blow-out disc, and optional electrical contacts or external zero adjustment.",
+      "features": [
+        "Rugged stainless steel construction",
+        "Socket and case welded",
+        "Protection IP65, IP66 and IP67",
+        "Usable to full scale",
+        "Overload protection 130%",
+        "Dry or liquid filled",
+        "Optional contacts",
+        "Optional external Zero Adjustment"
+      ],
+      "generalSpecs": {
+        "Dial Size in mm": "100, 150, 250",
+        "Construction": "Open front cylindrical case with snap action bayonet ring with blow-out disc",
+        "Process Connection": "1/8\", 1/4\", 3/8\", 1/2\" BSP / NPT (M), M20x1.5 (M) — Others on request",
+        "Connection Location": "Lower, back",
+        "Accuracy": "Class 1 (1% F.S.)",
+        "Protection According": "IP65 / IP66 / IP67",
+        "Filling Liquids": "Glycerine",
+        "Mounting": "Standard stem, optional panel, bracket, surface or others on request"
+      },
+      "materialSpecs": {
+        "Pressure Connection": "Stainless Steel 316, optional 316L",
+        "Tube": "Stainless Steel 316, optional 316L",
+        "Case / Bayonet Ring": "Stainless Steel 304, optional 316L",
+        "Window": "Toughened glass, optional Safety Glass, acrylic glass",
+        "Dial": "Aluminium, black markings on white background, others on request",
+        "Pointer": "Aluminium, black, optional micrometre adjustment",
+        "Movement": "Stainless Steel"
+      },
+      "permissibleSpecs": {
+        "Ambient Temperature": "-25 … 60 °C",
+        "Medium Temperature": "Max. 200 °C (dry), Max. 100 °C (for liquid filled)",
+        "Storage Temperature": "-40 … 60 °C",
+        "Temperature Effect": "Max. 0.3% / 10 K"
+      },
+      "slug": "industrial-pressure-gauge.html"
+    },
+    {
+      "id": "master",
+      "page": "Brochure P.05",
+      "category": "industrial",
+      "categoryLabel": "Industrial & Master",
+      "type": "dial-master",
+      "image": "images/Stain l e ss Steel Test & Master.png",
+      "name": "Stainless Steel Test & Master Gauge",
+      "accuracy": "Class 0.25 (0.25% F.S.)",
+      "dials": "150, 250 mm",
+      "protection": "IP65",
+      "summary": "Precision laboratory and calibration master gauge built with jewel-bearing temperature-compensated movement, mirror-band anti-parallax dial, and knife-edge pointer.",
+      "features": [
+        "Rugged stainless steel construction",
+        "Protection IP65",
+        "Usable to full scale",
+        "Easy access for calibration",
+        "Ambient temperature compensation",
+        "Optional external Zero Adjustment"
+      ],
+      "generalSpecs": {
+        "Dial Size in mm": "150, 250",
+        "Construction": "Open front cylindrical case with snap action bayonet ring (optional Solid front for 150 mm)",
+        "Process Connection": "1/4\", 3/8\", 1/2\" BSP / NPT (M), M20x1.5 (M) — Others on request",
+        "Connection Location": "Lower",
+        "Accuracy": "Class 0.25 (0.25% F.S.)",
+        "Protection According": "IP65",
+        "Mounting": "Standard stem, optional panel, bracket, surface or others on request"
+      },
+      "materialSpecs": {
+        "Pressure Connection": "Stainless Steel 316, optional Monel",
+        "Tube": "Beryllium copper, optional Monel",
+        "Case / Bayonet Ring": "Stainless Steel 304, optional 316L",
+        "Window": "Instrument glass, optional laminated safety glass, acrylic glass",
+        "Dial": "Aluminium, black markings on white background, with polished mirror band",
+        "Pointer": "Aluminium, black knife edge, optional micrometre adjustment, others on request",
+        "Movement": "High precision jewel bearing with temperature compensation"
+      },
+      "permissibleSpecs": {
+        "Ambient Temperature": "-25 … 60 °C",
+        "Medium Temperature": "Max. 100 °C",
+        "Storage Temperature": "-40 … 60 °C",
+        "Temperature Effect": "Automatic compensated"
+      },
+      "slug": "stainless-steel-test-master-gauge.html"
+    },
+    {
+      "id": "chemical-diaphragm",
+      "page": "Brochure P.06",
+      "category": "diaphragm",
+      "categoryLabel": "Diaphragm & Sanitary",
+      "type": "flanged",
+      "wide": true,
+      "image": "images/Chemical Sealed & Flange Type & SMS & Schaffer Diaphragm Gauge.png",
+      "name": "Chemical Sealed, Flange Type, SMS & Schaffer Diaphragm Gauge",
+      "accuracy": "Class 1.6 (1.6% F.S.)",
+      "dials": "100, 150 mm",
+      "protection": "IP54 / Opt. IP65",
+      "summary": "Chemical sealed, ANSI/DIN Flange, SMS sanitary, and Schaffer diaphragm pressure gauges engineered to isolate the sensing element from corrosive, viscous, or crystallizing media.",
+      "features": [
+        "Stainless steel construction",
+        "Suitable for corrosive environments",
+        "Protection IP54 (Optional IP65)",
+        "Usable to full scale",
+        "Overload protection 130%"
+      ],
+      "generalSpecs": {
+        "Dial Size in mm": "100, 150",
+        "Construction": "Open front cylindrical case, optional with blow-out disc at the back",
+        "Process Connection": "1/4\", 3/8\", 1/2\" BSP / NPT (M), M20x1.5 (M) | Direct flange as per DIN/ANSI — Others on request",
+        "Connection Location": "Lower, back",
+        "Accuracy": "Class 1.6 (1.6% F.S.)",
+        "Protection According": "IP54, Optional IP65",
+        "Mounting": "Standard stem or flange"
+      },
+      "materialSpecs": {
+        "Process Connection": "Stainless Steel 316, optional Stainless Steel 316L, PTFE lined",
+        "Diaphragm": "Stainless Steel 316L, optional PTFE protected",
+        "Case / Bayonet Ring": "Stainless Steel 304, optional 316L",
+        "Window": "Instrument glass, optional laminated safety glass",
+        "Dial": "Aluminium, black markings on white background",
+        "Pointer": "Aluminium, black, optional micrometre adjustment",
+        "Movement": "Stainless Steel 304",
+        "Flange": "1/2\" to 4\" NB ANSI B16.5 DIN/BS Flange and other on request"
+      },
+      "permissibleSpecs": null,
+      "slug": "chemical-sealed-diaphragm-gauge.html"
+    },
+    {
+      "id": "electric-contact",
+      "page": "Brochure P.07",
+      "category": "digital",
+      "categoryLabel": "Digital & Contact",
+      "type": "contact",
+      "image": "images/Electr ic Contact Pressure Gauge.png",
+      "name": "Electric Contact Pressure Gauge",
+      "accuracy": "Class 1.0 (1.0% F.S.)",
+      "dials": "100, 150 mm",
+      "protection": "IP65 / IP66 / IP67",
+      "summary": "Socket-and-case welded stainless-steel gauge fitted with adjustable set-point electrical contacts for automated pump switching, process interlocks, and alarm signalling.",
+      "features": [
+        "Rugged stainless steel construction",
+        "Socket and case welded",
+        "Protection IP65, IP66 and IP67",
+        "Usable to full scale",
+        "Overload protection 130%",
+        "Optional adjustable contacts"
+      ],
+      "generalSpecs": {
+        "Dial Size in mm": "100, 150",
+        "Construction": "Open front cylindrical case with snap action bayonet ring, optional solid front",
+        "Process Connection": "1/4\", 3/8\", 1/2\" BSP / NPT (M), M20x1.5 (M) — Others on request",
+        "Connection Location": "Lower, back",
+        "Accuracy": "Class 1.0 (1.0% F.S.)",
+        "Protection According": "IP65",
+        "Filling Liquids": "Glycerine, transformer oil",
+        "Mounting": "Standard stem, optional panel, bracket, surface or others on request"
+      },
+      "materialSpecs": {
+        "Pressure Connection": "Stainless Steel 316",
+        "Tube": "Stainless Steel 316L",
+        "Case / Bayonet Ring": "Stainless Steel 304, optional 316L",
+        "Window": "Instrument glass, optional laminated, acrylic glass",
+        "Dial": "Aluminium, black markings on white background, with polished mirror band",
+        "Pointer": "Aluminium, black knife edge, optional micrometre adjustment, others on request",
+        "Movement": "Brass and Stainless Steel 304",
+        "Socket and Knob": "SS Socket and Plastic Knob"
+      },
+      "permissibleSpecs": {
+        "Ambient Temperature": "-25 … 60 °C",
+        "Medium Temperature": "Max. 100 °C",
+        "Storage Temperature": "-40 … 60 °C",
+        "Temperature Effect": "Max. 0.3% / 10 K"
+      },
+      "slug": "electric-contact-pressure-gauge.html"
+    },
+    {
+      "id": "digital",
+      "page": "Brochure P.08",
+      "category": "digital",
+      "categoryLabel": "Digital & Contact",
+      "type": "digital",
+      "image": "images/Digital Pressure Gauge.png",
+      "name": "Digital Pressure Gauge",
+      "accuracy": "±0.1 / 0.25 / 0.5 / 1.0% F.S.",
+      "dials": "80 mm (5-Digit LCD)",
+      "protection": "IP65 / IP67",
+      "summary": "High-precision piezoresistive pressure gauge featuring a large 5-digit backlit LCD, instant multi-unit conversion (Bar, PSI, MPa, kg/cm²), Zero, Peak Hold, and Min/Max logging.",
+      "features": [
+        "High-precision digital pressure measurement",
+        "Large backlit LCD display for clear visibility",
+        "Stainless Steel SS304 / SS316 wetted parts",
+        "IP65 / IP67 dust and water protection",
+        "Multiple pressure units (Bar, PSI, MPa, kg/cm²)",
+        "Zero, Peak Hold, and Min/Max functions",
+        "Over-pressure protection up to 150% F.S."
+      ],
+      "generalSpecs": {
+        "Dial Size in mm": "80 mm",
+        "Construction": "5-digit Backlit LCD Display, high-precision piezoresistive pressure sensor, tough polycarbonate viewing window, compact & maintenance-free design for harsh industrial environments",
+        "Process Connection": "1/4\", 3/8\", 1/2\" BSP / NPT (M), M20x1.5 (M) — Others on request",
+        "Connection Location": "Lower",
+        "Accuracy": "±0.1, 0.25, 0.5, 1.0% F.S.",
+        "Protection According": "IP65 / IP67",
+        "Mounting": "Standard Bottom Mounting"
+      },
+      "materialSpecs": {
+        "Pressure Connection": "Stainless Steel 316",
+        "Case / Bayonet Ring": "Stainless Steel 304, optional 316L",
+        "Window": "Instrument glass (optional laminated glass) / Tough polycarbonate window"
+      },
+      "permissibleSpecs": null,
+      "slug": "digital-pressure-gauge.html"
+    },
+    {
+      "id": "homogenizer",
+      "page": "Brochure P.09",
+      "category": "diaphragm",
+      "categoryLabel": "Diaphragm & Sanitary",
+      "type": "homogenizer",
+      "image": "images/Homogenizer Gauge.png",
+      "name": "Homogenizer Gauge",
+      "accuracy": "Class 1.6 (1.6% F.S.)",
+      "dials": "100 mm",
+      "protection": "IP54 / Opt. IP65",
+      "summary": "Heavy-duty sanitary SS316L diaphragm pressure gauge fitted with a standard homogenizer mounting flange for high-pressure dairy, food, and pharmaceutical homogenizers.",
+      "features": [
+        "Stainless steel construction",
+        "Suitable for corrosive environments",
+        "Protection IP54 (Optional IP65)",
+        "Usable to full scale",
+        "Overload protection 130%"
+      ],
+      "generalSpecs": {
+        "Dial Size in mm": "100",
+        "Construction": "Open front cylindrical case, optional with blow-out disc at the back",
+        "Process Connection": "Homogenizer unit — Others on request",
+        "Connection Location": "Bottom",
+        "Accuracy": "Class 1.6 (1.6% F.S.)",
+        "Protection According": "IP54, Optional IP65",
+        "Mounting": "Standard Homogenizer unit"
+      },
+      "materialSpecs": {
+        "Process Connection": "Stainless Steel 316, optional Stainless Steel 316L",
+        "Diaphragm": "Stainless Steel 316L",
+        "Case / Bayonet Ring": "Stainless Steel 304, optional 316L",
+        "Window": "Instrument glass, optional laminated safety glass",
+        "Dial": "Aluminium, black markings on white background",
+        "Pointer": "Aluminium, black, optional micrometre adjustment",
+        "Movement": "Stainless Steel 304"
+      },
+      "permissibleSpecs": null,
+      "slug": "homogenizer-gauge.html"
+    },
+    {
+      "id": "mrp",
+      "page": "Brochure P.10",
+      "category": "industrial",
+      "categoryLabel": "Industrial & Master",
+      "type": "mrp",
+      "image": "images/MRP Pressure Gauge.png",
+      "name": "MRP Pressure Gauge",
+      "accuracy": "Class 1.0 (1% F.S.)",
+      "dials": "100, 150, 250 mm",
+      "protection": "IP65 / IP66 / IP67",
+      "summary": "Socket-and-case welded SS316 industrial gauge fitted with a red Maximum Reading Pointer (MRP) to capture and hold peak pressure surges on hydraulic and pump test rigs.",
+      "features": [
+        "Rugged stainless steel construction",
+        "Socket and case welded",
+        "Protection IP65, IP66 and IP67",
+        "Usable to full scale",
+        "Overload protection 130%",
+        "Dry or liquid filled",
+        "Optional contacts",
+        "Optional external Zero Adjustment and MRP Pointer"
+      ],
+      "generalSpecs": {
+        "Dial Size in mm": "100, 150, 250",
+        "Construction": "Open front cylindrical case with snap action bayonet ring with blow-out disc",
+        "Process Connection": "1/8\", 1/4\", 3/8\", 1/2\" BSP / NPT (M), M20x1.5 (M) — Others on request",
+        "Connection Location": "Lower, back",
+        "Accuracy": "Class 1 (1% F.S.)",
+        "Protection According": "IP65 / IP66 / IP67",
+        "Filling Liquids": "Glycerine",
+        "Mounting": "Standard stem, optional panel, bracket, surface or others on request"
+      },
+      "materialSpecs": {
+        "Pressure Connection": "Stainless Steel 316, optional 316L",
+        "Tube": "Stainless Steel 316, optional 316L",
+        "Case / Bayonet Ring": "Stainless Steel 304, optional 316L",
+        "Window": "Toughened glass, optional Safety Glass, acrylic glass",
+        "Dial": "Aluminium, black markings on white background, others on request",
+        "Pointer": "Aluminium, black (optional micrometre adjustment) and MRP red Pointer",
+        "Movement": "Stainless Steel"
+      },
+      "permissibleSpecs": {
+        "Ambient Temperature": "-25 … 60 °C",
+        "Medium Temperature": "Max. 200 °C (dry), Max. 100 °C (for liquid filled)",
+        "Storage Temperature": "-40 … 60 °C",
+        "Temperature Effect": "Max. 0.3% / 10 K"
+      },
+      "slug": "mrp-pressure-gauge.html"
+    },
+    {
+      "id": "bmt-gas",
+      "page": "Brochure P.11",
+      "category": "specialty",
+      "categoryLabel": "Temp & Low Pressure",
+      "type": "capillary",
+      "image": "images/BMT & Gas Filled Gauge Gas Filled Pressure Gau ge.png",
+      "name": "BMT & Gas Filled Pressure Gauge",
+      "accuracy": "Class 1.0 (1.0% F.S.)",
+      "dials": "63, 100, 150 mm",
+      "protection": "IP65",
+      "summary": "Vibration-resistant BMT and Gas-Filled temperature & pressure gauges built with SS 316L stem & capillary for pumps, compressors, reactors, and process machinery.",
+      "features": [
+        "High accuracy & reliability with robust stainless-steel construction",
+        "Excellent readability and stability under heavy vibration",
+        "Protects internal mechanism from moisture & dust (IP65)",
+        "Wide temperature & pressure ranges with clear anti-parallax dial",
+        "Overload protection and long service life",
+        "Optional SS304 / SS316 wetted parts and stainless-steel case",
+        "Suitable for pumps, compressors, and industrial machinery"
+      ],
+      "generalSpecs": {
+        "Dial Size in mm": "63, 100, 150",
+        "Construction": "Open front cylindrical case with snap action bayonet ring, optional solid front",
+        "Process Connection": "1/4\", 3/8\", 1/2\" BSP / NPT (M), M20x1.5 (M) — Others on request",
+        "Connection Location": "Lower, back",
+        "Accuracy": "Class 1.0 (1.0% F.S.)",
+        "Protection According": "IP65",
+        "Filling Liquids": "Glycerine, gas and optional",
+        "Mounting": "Standard stem, optional panel, bracket, surface or others on request"
+      },
+      "materialSpecs": {
+        "Pressure Connection": "Stainless Steel 316",
+        "Stem and Capillary": "Stainless Steel 316L",
+        "Case / Bayonet Ring": "Stainless Steel 304, optional 316L",
+        "Window": "Instrument glass, optional laminated Safety Glass, acrylic glass",
+        "Dial": "Aluminium, black markings on white GL material, with polished mirror band",
+        "Pointer": "Aluminium, black knife edge, optional micrometre adjustment, others on request",
+        "Movement": "Brass and Stainless Steel 304",
+        "Adapter": "Steel 304"
+      },
+      "permissibleSpecs": {
+        "Ambient Temperature": "-25 … 60 °C",
+        "Medium Temperature": "Max. 100 °C",
+        "Storage Temperature": "-40 … 60 °C",
+        "Temperature Effect": "Max. 0.3% / 10 K"
+      },
+      "slug": "bmt-gas-filled-pressure-gauge.html"
+    },
+    {
+      "id": "capsule",
+      "page": "Brochure P.12",
+      "category": "specialty",
+      "categoryLabel": "Temp & Low Pressure",
+      "type": "dial-ss",
+      "image": "images/Capsule Gauge.png",
+      "name": "Capsule Gauge",
+      "accuracy": "Class 2.0 (2.5% F.S.)",
+      "dials": "63, 100, 150 mm",
+      "protection": "IP54 / Opt. IP65",
+      "summary": "High-sensitivity capsule-type sensing instrument engineered for ultra-low mbar and mmWC gas, air, draft, and differential-pressure measurement with quick pointer response.",
+      "features": [
+        "High sensitivity for low-pressure measurement",
+        "Suitable for measuring gas and air pressure",
+        "Capsule-type sensing element",
+        "Excellent accuracy and repeatability",
+        "Quick and smooth pointer response",
+        "Suitable for low-pressure and differential-pressure applications",
+        "Low maintenance and long service life"
+      ],
+      "generalSpecs": {
+        "Dial Size in mm": "63, 100, 150",
+        "Construction": "Open front cylindrical case, optional with blow-out disc at the back",
+        "Process Connection": "1/4\", 3/8\", 1/2\" BSP / NPT (M), M20x1.5 (M) | Direct flange as per DIN/ANSI — Others on request",
+        "Connection Location": "Lower",
+        "Accuracy": "Class 2.0 (2.5% F.S.)",
+        "Protection According": "IP54, Optional IP65",
+        "Mounting": "Standard Diaphragm"
+      },
+      "materialSpecs": {
+        "Process Connection": "Stainless Steel 316, optional Stainless Steel 316L, PTFE lined",
+        "Diaphragm": "Stainless Steel 316L, optional PTFE protected",
+        "Case / Bayonet Ring": "Stainless Steel 304, optional 316L",
+        "Window": "Instrument glass, optional laminated safety glass",
+        "Dial": "Aluminium, black markings on white background",
+        "Pointer": "Aluminium, black, optional micrometre adjustment",
+        "Movement": "Stainless Steel 304"
+      },
+      "permissibleSpecs": null,
+      "slug": "capsule-gauge.html"
+    },
+    {
+      "id": "triclover",
+      "page": "Brochure P.13",
+      "category": "diaphragm",
+      "categoryLabel": "Diaphragm & Sanitary",
+      "type": "triclover",
+      "image": "images/Triclover Gauge.png",
+      "name": "Triclover Gauge",
+      "accuracy": "Class 1.6 (1.6% F.S.)",
+      "dials": "63 mm",
+      "protection": "IP54 / Opt. IP65",
+      "summary": "Hygienic 63 mm Tri-Clamp (50/63 flange) diaphragm pressure gauge with crevice-free smooth stainless-steel finish for rapid installation in pharma, biotech, and food lines.",
+      "features": [
+        "Tri-Clamp connection for quick installation",
+        "Available in various pressure ranges",
+        "High accuracy and reliable pressure measurement",
+        "Smooth surface finish for hygienic applications",
+        "Robust construction for industrial use"
+      ],
+      "generalSpecs": {
+        "Dial Size in mm": "63",
+        "Construction": "Open front cylindrical case, optional with blow-out disc at the back",
+        "Process Connection": "1/4\", 1/8\", 3/8\" BSP — Others on request",
+        "Connection Location": "Bottom",
+        "Accuracy": "Class 1.6 (1.6% F.S.)",
+        "Protection According": "IP54, Optional IP65",
+        "Mounting": "Standard stem or Triclover"
+      },
+      "materialSpecs": {
+        "Process Connection": "Stainless Steel 316, optional Stainless Steel 316L",
+        "Diaphragm": "Stainless Steel 316L, optional PTFE protected",
+        "Case / Bayonet Ring": "Stainless Steel 304, optional 316L",
+        "Window": "Instrument glass, optional laminated safety glass",
+        "Dial": "Aluminium, black markings on white background",
+        "Pointer": "Aluminium, black, optional micrometre adjustment",
+        "Movement": "Stainless Steel 304",
+        "Triclover Flange": "50 / 63 and other sanitary flanges"
+      },
+      "permissibleSpecs": null,
+      "slug": "triclover-gauge.html"
+    },
+    {
+      "id": "magnehelic",
+      "page": "Brochure P.14",
+      "category": "specialty",
+      "categoryLabel": "Temp & Low Pressure",
+      "type": "magnehelic",
+      "image": "images/Magnehelic gauge.png",
+      "name": "Magnehelic Gauge",
+      "accuracy": "Class 2.0 (2.5% F.S.)",
+      "dials": "100 mm",
+      "protection": "IP54 / Opt. IP65",
+      "summary": "Low-friction magnetic-helix differential pressure gauge delivering direct visual readings without external power for cleanrooms, HVAC ducts, filters, and non-corrosive gases.",
+      "features": [
+        "Measures low differential pressure",
+        "High sensitivity and accuracy",
+        "Direct pressure reading without external power",
+        "Excellent performance for air and non-corrosive gases",
+        "Low-friction movement for stable readings",
+        "Robust and compact construction",
+        "Good resistance to vibration",
+        "Available in multiple pressure ranges",
+        "Long service life"
+      ],
+      "generalSpecs": {
+        "Dial Size in mm": "100",
+        "Construction": "Open front cylindrical case",
+        "Process Connection": "1/4\", 3/8\", 1/2\" BSP — Others on request",
+        "Connection Location": "Lower, back",
+        "Accuracy": "Class 2.0 (2.5% F.S.)",
+        "Protection According": "IP54, Optional IP65",
+        "Mounting": "Standard stem / back"
+      },
+      "materialSpecs": {
+        "Process Connection": "Stainless Steel 316, optional Stainless Steel 316L",
+        "Case / Bayonet Ring": "Stainless Steel 304, optional 316L",
+        "Window": "Instrument glass, optional laminated safety glass",
+        "Dial": "Aluminium, black markings on white background",
+        "Pointer": "Aluminium, black, optional micrometre adjustment",
+        "Movement": "Stainless Steel 304"
+      },
+      "permissibleSpecs": null,
+      "slug": "magnehelic-gauge.html"
+    },
+    {
+      "id": "compact-sealed",
+      "page": "Brochure P.15",
+      "category": "diaphragm",
+      "categoryLabel": "Diaphragm & Sanitary",
+      "type": "flanged",
+      "image": "images/Compact Sealed Gauge.png",
+      "name": "Compact Sealed Gauge",
+      "accuracy": "Class 1.6 (1.6% F.S.)",
+      "dials": "100, 150 mm",
+      "protection": "IP54 / Opt. IP65",
+      "summary": "Compact diaphragm-sealed pressure gauge designed for corrosive process lines with optional PTFE lining and standard stem or ANSI/DIN flange mounting.",
+      "features": [
+        "Stainless steel construction",
+        "Suitable for corrosive environments",
+        "Protection IP54 (Optional IP65)",
+        "Usable to full scale",
+        "Overload protection 130%"
+      ],
+      "generalSpecs": {
+        "Dial Size in mm": "100, 150",
+        "Construction": "Open front cylindrical case, optional with blow-out disc at the back",
+        "Process Connection": "1/4\", 3/8\", 1/2\" BSP / NPT (M), M20x1.5 (M) | Direct flange as per DIN/ANSI — Others on request",
+        "Connection Location": "Lower, back",
+        "Accuracy": "Class 1.6 (1.6% F.S.)",
+        "Protection According": "IP54, Optional IP65",
+        "Mounting": "Standard stem or flange"
+      },
+      "materialSpecs": {
+        "Process Connection": "Stainless Steel 316, optional Stainless Steel 316L, PTFE lined",
+        "Diaphragm": "Stainless Steel 316L, optional PTFE protected",
+        "Case / Bayonet Ring": "Stainless Steel 304, optional 316L",
+        "Window": "Instrument glass, optional laminated safety glass",
+        "Dial": "Aluminium, black markings on white background",
+        "Pointer": "Aluminium, black, optional micrometre adjustment",
+        "Movement": "Stainless Steel 304",
+        "Flange": "1/2\" to 4\" NB ANSI B16.5 DIN/BS Flange and other on request"
+      },
+      "permissibleSpecs": null,
+      "slug": "compact-sealed-gauge.html"
+    }
+  ]
+}
