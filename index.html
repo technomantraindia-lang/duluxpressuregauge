@@ -8,9 +8,115 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <style>
+    html.preloader-active, html.preloader-active body {
+      overflow: hidden !important;
+      background-color: #06162B !important;
+    }
+    html.preloader-skip #duluxPreloader {
+      display: none !important;
+    }
+    .dulux-preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: #06162B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+  <script>
+    (function () {
+      var skip = false;
+      try {
+        var navEntries = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation') : [];
+        var navType = navEntries.length ? navEntries[0].type : '';
+        var ref = document.referrer || '';
+        var isSameSite = window.location.protocol === 'file:'
+          ? ref.indexOf('file:') === 0
+          : (Boolean(window.location.host) && ref.indexOf(window.location.host) !== -1);
+        var isInternalReturn = Boolean(ref) && isSameSite && !/\/(index\.html)?(\?.*)?(#.*)?$/i.test(ref);
+        if (navType !== 'reload' && isInternalReturn && window.sessionStorage && sessionStorage.getItem('duluxIntroShown') === '1') {
+          skip = true;
+        }
+      } catch (e) {}
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        skip = true;
+      }
+      document.documentElement.classList.add(skip ? 'preloader-skip' : 'preloader-active');
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
+  <!-- CINEMATIC PRECISION GAUGE LOADING SCREEN -->
+  <div class="dulux-preloader" id="duluxPreloader" role="status" aria-live="polite" aria-label="Loading DULUX Precision Instrumentation">
+    <div class="preloader-grid" aria-hidden="true"></div>
+    <div class="preloader-ambient-glow" aria-hidden="true"></div>
+    <div class="preloader-particles" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="preloader-core">
+      <div class="preloader-instrument" aria-hidden="true">
+        <div class="preloader-bezel-outer"></div>
+        <div class="preloader-bezel-inner"></div>
+        <div class="preloader-glass-sheen"></div>
+
+        <svg class="preloader-dial-svg" viewBox="0 0 360 360" fill="none">
+          <defs>
+            <linearGradient id="preloaderArcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#0755A5" />
+              <stop offset="55%" stop-color="#168BFF" />
+              <stop offset="100%" stop-color="#FFFFFF" />
+            </linearGradient>
+            <linearGradient id="preloaderNeedleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#168BFF" />
+              <stop offset="45%" stop-color="#FFFFFF" />
+              <stop offset="100%" stop-color="#C8D2DF" />
+            </linearGradient>
+          </defs>
+
+          <!-- Base circular instrumentation tracks -->
+          <circle cx="180" cy="180" r="154" stroke="rgba(200, 210, 223, 0.14)" stroke-width="1.2" />
+          <circle class="preloader-arc-track" cx="180" cy="180" r="136" stroke="rgba(200, 210, 223, 0.14)" stroke-width="3" stroke-dasharray="640.88 214" stroke-linecap="round" transform="rotate(135 180 180)" />
+          <circle class="preloader-arc-draw" id="preloaderProgressArc" cx="180" cy="180" r="136" stroke="url(#preloaderArcGrad)" stroke-width="3.2" stroke-dasharray="640.88 855" stroke-dashoffset="640.88" stroke-linecap="round" transform="rotate(135 180 180)" />
+
+          <!-- Graduated tick marks injected cleanly via JS -->
+          <g id="preloaderTicks"></g>
+
+          <!-- Inner calibrated ring -->
+          <circle cx="180" cy="180" r="98" stroke="rgba(22, 139, 255, 0.28)" stroke-width="1" stroke-dasharray="4 6" />
+
+          <!-- Precision damped Bourdon needle -->
+          <g class="preloader-needle-group" id="preloaderNeedle" transform="rotate(-135 180 180)">
+            <polygon points="177.2,196 182.8,196 180.9,52 179.1,52" fill="url(#preloaderNeedleGrad)" />
+            <circle cx="180" cy="180" r="11" fill="#0755A5" stroke="#C8D2DF" stroke-width="2" />
+            <circle cx="180" cy="180" r="4.5" fill="#168BFF" />
+          </g>
+        </svg>
+
+        <!-- Scene 3: Framed Original DULUX Logo Reveal -->
+        <div class="preloader-medallion-halo"></div>
+        <div class="preloader-logo-medallion" id="preloaderMedallion">
+          <img src="images/dulux-official-logo.png" alt="DULUX" class="preloader-logo" width="1024" height="341" />
+        </div>
+      </div>
+
+      <!-- Scene 4: Electric-Blue Loading Telemetry -->
+      <div class="preloader-telemetry">
+        <div class="preloader-progress-track">
+          <div class="preloader-progress-fill" id="preloaderBarFill"></div>
+        </div>
+        <div class="preloader-meta">
+          <span class="preloader-status-label">CALIBRATING PRECISION INSTRUMENTS</span>
+          <span class="preloader-percent" id="preloaderPercent">0%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Top Compliance & Contact Strip -->
   <div class="top-bar">
     <div class="container top-bar-inner">
@@ -19,9 +125,13 @@
         <span class="top-item hide-sm">IEC: <code>ABLFA7996B</code></span>
       </div>
       <div class="top-bar-right">
-        <a href="tel:08047634677" class="top-link">
+        <a href="tel:+917600070003" class="top-link">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          08047634677
+          +91 7600 070 003
+        </a>
+        <a href="tel:+919558609669" class="top-link hide-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +91 95586 09669
         </a>
         <a href="mailto:aeroinstruments@yahoo.com" class="top-link hide-sm">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
@@ -430,9 +540,10 @@
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                 </div>
                 <div>
-                  <strong>Direct Phone Line</strong>
+                  <strong>Office Phone Lines</strong>
                   <p>
-                    Office Desk: <a href="tel:08047634677">08047634677</a>
+                    Office 1: <a href="tel:+917600070003">+91 7600 070 003</a><br/>
+                    Office 2: <a href="tel:+919558609669">+91 95586 09669</a>
                   </p>
                 </div>
               </div>
@@ -503,11 +614,18 @@
       <span class="quote-modal-kicker">DIRECT FACTORY QUOTE</span>
       <h2 id="quoteModalTitle">Let’s discuss your gauge requirement.</h2>
       <p>Speak directly with the DULUX™ team for pricing, custom ranges, and dispatch availability.</p>
-      <a class="quote-phone-card" href="tel:+918047634677">
-        <span class="quote-phone-icon">☎</span>
-        <span><small>CALL NOW</small><strong>08047634677</strong></span>
-        <span class="quote-phone-arrow">→</span>
-      </a>
+      <div class="quote-phone-list">
+        <a class="quote-phone-card" href="tel:+917600070003">
+          <span class="quote-phone-icon">☎</span>
+          <span><small>OFFICE NUMBER 01</small><strong>+91 7600 070 003</strong></span>
+          <span class="quote-phone-arrow">→</span>
+        </a>
+        <a class="quote-phone-card" href="tel:+919558609669">
+          <span class="quote-phone-icon">☎</span>
+          <span><small>OFFICE NUMBER 02</small><strong>+91 95586 09669</strong></span>
+          <span class="quote-phone-arrow">→</span>
+        </a>
+      </div>
       <div class="quote-modal-actions">
         <a href="#enquiry" class="btn btn-primary btn-sm" onclick="closeQuoteModal()">Send Product Enquiry</a>
         <a href="mailto:aeroinstruments@yahoo.com" class="btn btn-outline-blue btn-sm">Email Us</a>
@@ -523,6 +641,6 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

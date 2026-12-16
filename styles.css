@@ -27,7 +27,7 @@ body {
   color: var(--text-dark);
   background: var(--white);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 h1, h2, h3, h4 {
@@ -3511,7 +3511,7 @@ body.modal-open { overflow: hidden; }
 html,
 body {
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 @media (max-width: 900px) {
   main,
@@ -3519,7 +3519,7 @@ body {
   .about-showcase-section,
   .about-banner-bg {
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   .container,
   .header-inner,
@@ -4706,4 +4706,325 @@ body {
     color: var(--blue);
     font-size: 12.5px;
   }
+}
+
+/* =========================================================
+   CINEMATIC DULUX™ PRECISION GAUGE LOADING SCREEN
+   ========================================================= */
+.dulux-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(circle at 50% 44%, #092246 0%, #06162B 62%, #030d1c 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+  transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1), transform 0.58s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.58s ease;
+  will-change: opacity, transform;
+}
+.dulux-preloader.is-exiting {
+  opacity: 0;
+  transform: scale(1.03);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(200, 210, 223, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 210, 223, 0.045) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: radial-gradient(circle at 50% 48%, rgba(0, 0, 0, 0.92) 20%, transparent 82%);
+  -webkit-mask-image: radial-gradient(circle at 50% 48%, rgba(0, 0, 0, 0.92) 20%, transparent 82%);
+  pointer-events: none;
+}
+
+.preloader-ambient-glow {
+  position: absolute;
+  width: min(680px, 90vw);
+  height: min(680px, 90vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(22, 139, 255, 0.22) 0%, rgba(7, 85, 165, 0.1) 42%, transparent 72%);
+  filter: blur(26px);
+  animation: preloaderAmbientPulse 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.preloader-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.preloader-particles span {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(22, 139, 255, 0.55);
+  box-shadow: 0 0 10px rgba(22, 139, 255, 0.65);
+  animation: preloaderDust 6.5s ease-in-out infinite;
+}
+.preloader-particles span:nth-child(1) { top: 22%; left: 18%; animation-delay: 0s; }
+.preloader-particles span:nth-child(2) { top: 34%; left: 81%; animation-delay: -1.4s; background: rgba(200, 210, 223, 0.45); }
+.preloader-particles span:nth-child(3) { top: 72%; left: 24%; animation-delay: -2.8s; }
+.preloader-particles span:nth-child(4) { top: 68%; left: 76%; animation-delay: -0.9s; background: rgba(200, 210, 223, 0.45); }
+.preloader-particles span:nth-child(5) { top: 18%; left: 66%; animation-delay: -3.5s; }
+.preloader-particles span:nth-child(6) { top: 82%; left: 52%; animation-delay: -4.6s; }
+
+.preloader-core {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.preloader-instrument {
+  position: relative;
+  width: clamp(256px, 52vw, 376px);
+  height: clamp(256px, 52vw, 376px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 34px 80px rgba(2, 8, 22, 0.72),
+    0 0 70px rgba(7, 85, 165, 0.34);
+  animation: preloaderDialEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.preloader-bezel-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 6px;
+  background: conic-gradient(
+    from 210deg,
+    rgba(200, 210, 223, 0.72),
+    rgba(7, 85, 165, 0.45),
+    rgba(255, 255, 255, 0.85),
+    rgba(200, 210, 223, 0.25),
+    rgba(22, 139, 255, 0.65),
+    rgba(200, 210, 223, 0.72)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.92;
+  animation: preloaderBezelRotate 16s linear infinite;
+}
+
+.preloader-bezel-inner {
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, #0b2449 0%, #06162B 74%, #041021 100%);
+  border: 1px solid rgba(200, 210, 223, 0.24);
+  box-shadow: inset 0 12px 32px rgba(2, 8, 22, 0.75);
+}
+
+.preloader-glass-sheen {
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  background: linear-gradient(128deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 34%, transparent 56%);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.preloader-dial-svg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+}
+
+.preloader-tick {
+  opacity: 0;
+  transition: opacity 0.22s ease, stroke 0.22s ease;
+}
+.preloader-tick.lit {
+  opacity: 1;
+}
+
+.preloader-medallion-halo {
+  position: absolute;
+  z-index: 2;
+  width: 56%;
+  height: 56%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(22, 139, 255, 0.55) 0%, rgba(7, 85, 165, 0.18) 58%, transparent 74%);
+  filter: blur(14px);
+  opacity: 0;
+  transform: scale(0.84);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.dulux-preloader.logo-revealed .preloader-medallion-halo {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.preloader-logo-medallion {
+  position: absolute;
+  z-index: 3;
+  width: 52%;
+  height: 52%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f4f8fe 76%, #dce6f5 100%);
+  border: 2px solid rgba(200, 210, 223, 0.92);
+  box-shadow:
+    0 0 0 4px rgba(22, 139, 255, 0.2),
+    inset 0 2px 8px rgba(255, 255, 255, 0.95),
+    0 14px 32px rgba(3, 12, 28, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13% 11%;
+  clip-path: circle(0% at 50% 50%);
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    clip-path 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease,
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dulux-preloader.logo-revealed .preloader-logo-medallion {
+  clip-path: circle(72% at 50% 50%);
+  opacity: 1;
+  transform: scale(1);
+}
+.preloader-logo {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.preloader-telemetry {
+  width: min(300px, 78vw);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.preloader-progress-track {
+  width: 100%;
+  height: 2.5px;
+  border-radius: 999px;
+  background: rgba(200, 210, 223, 0.16);
+  overflow: hidden;
+  position: relative;
+}
+.preloader-progress-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0755A5 0%, #168BFF 65%, #FFFFFF 100%);
+  box-shadow: 0 0 14px rgba(22, 139, 255, 0.85);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+.preloader-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.11em;
+  color: #C8D2DF;
+}
+.preloader-percent {
+  color: #168BFF;
+  font-weight: 700;
+}
+
+@keyframes preloaderDialEnter {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes preloaderAmbientPulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+@keyframes preloaderBezelRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes preloaderDust {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.3; }
+  50% { transform: translate3d(8px, -16px, 0); opacity: 0.85; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dulux-preloader,
+  .preloader-ambient-glow,
+  .preloader-particles span,
+  .preloader-bezel-outer,
+  .preloader-instrument {
+    animation: none !important;
+  }
+  .preloader-logo-medallion {
+    clip-path: circle(72% at 50% 50%);
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* DUAL OFFICE PHONE STACK IN QUOTE MODAL */
+.quote-phone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.quote-phone-list .quote-phone-card {
+  margin-bottom: 0;
+}
+
+/* =========================================================
+   LAPTOP, TABLET, MOBILE & DESKTOP VIEW OPTIMIZATIONS
+   ========================================================= */
+.full-banner-video {
+  width: 100%;
+  max-height: clamp(320px, 68vh, 660px);
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 1366px) and (min-width: 961px) {
+  .container { padding: 0 22px; }
+  .header-inner { height: 72px; }
+  .detail-hero-card { gap: 26px; padding: 26px; }
+  .detail-pedestal-stage { height: 320px; }
+  .dulux-product-grid { gap: 20px; }
+}
+
+@media (max-width: 768px) {
+  .top-bar { padding: 7px 0; font-size: 11px; }
+  .top-bar-inner { gap: 8px; flex-wrap: wrap; }
+  .top-bar-left, .top-bar-right { gap: 10px; }
+  .modal-dialog { padding: 22px 18px; max-height: 92vh; overflow-y: auto; }
+  .quote-modal { padding: 24px 20px; max-height: 92vh; overflow-y: auto; }
+  .quote-modal-actions { flex-direction: column; }
+  .quote-modal-actions .btn { width: 100%; }
+  .detail-cta-row { flex-direction: column; align-items: stretch; }
+  .detail-cta-row .btn { width: 100%; }
+  .detail-other-ranges { padding: 20px 18px; }
+  .detail-spec-card-head { flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px 16px; }
+}
+
+@media (max-width: 480px) {
+  .detail-pedestal-stage { height: 220px; padding: 16px; }
+  .detail-hero-card { padding: 16px; border-radius: 18px; gap: 20px; }
+  .detail-features-box { padding: 16px; }
+  .reach-card, .enquiry-form-card { padding: 20px 16px; }
 }

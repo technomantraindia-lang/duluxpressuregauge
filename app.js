@@ -894,7 +894,7 @@ window.openCompanyModal = function() {
         <tr><th>Import Export Code (IEC)</th><td><code>ABLFA7996B</code></td></tr>
         <tr><th>Annual Turnover</th><td>1.5 – 5 Cr INR</td></tr>
         <tr><th>Factory / Regd. Office</th><td>E-15, D K Metro Estate, Nr. Sahyog Hotel, Chhatral GIDC, Chhatral - 382729, Gandhinagar, Gujarat, India</td></tr>
-        <tr><th>Email &amp; Office Phone</th><td>aeroinstruments@yahoo.com • 08047634677</td></tr>
+        <tr><th>Email &amp; Office Phone</th><td>aeroinstruments@yahoo.com • +91 7600 070 003 / +91 95586 09669</td></tr>
       </tbody>
     </table>
     <div style="display:flex;gap:12px;flex-wrap:wrap;">
@@ -978,7 +978,7 @@ if (rfqForm) {
     const product = document.getElementById('rfqProduct').value;
     const name = document.getElementById('rfqName').value.trim();
     const feedback = document.getElementById('formFeedback');
-    feedback.textContent = `Thank you, ${name}. Your enquiry for ${product} is ready — call 08047634677 or email aeroinstruments@yahoo.com for immediate dispatch.`;
+    feedback.textContent = `Thank you, ${name}. Your enquiry for ${product} is ready — call +91 7600 070 003 / +91 95586 09669 or email aeroinstruments@yahoo.com for immediate dispatch.`;
     e.target.reset();
   });
 }
@@ -991,7 +991,7 @@ if (contactForm) {
     const product = document.getElementById('contactProduct').value;
     const name = document.getElementById('contactName').value.trim();
     const feedback = document.getElementById('contactFeedback');
-    feedback.textContent = `Thank you, ${name}. Your enquiry for ${product} has been received — call 08047634677 or email aeroinstruments@yahoo.com for immediate assistance.`;
+    feedback.textContent = `Thank you, ${name}. Your enquiry for ${product} has been received — call +91 7600 070 003 / +91 95586 09669 or email aeroinstruments@yahoo.com for immediate assistance.`;
     e.target.reset();
   });
 }
@@ -1430,7 +1430,191 @@ function initSectorGrid() {
   if (nextBtn) nextBtn.addEventListener('click', () => stepBy(1));
 }
 
-// Initialize
+// =========================================================
+// CINEMATIC DULUX™ PRECISION GAUGE PRELOADER
+// =========================================================
+function initDuluxPreloader() {
+  const preloader = document.getElementById('duluxPreloader');
+  if (!preloader) return;
+
+  const root = document.documentElement;
+  if (root.classList.contains('preloader-skip')) {
+    preloader.remove();
+    return;
+  }
+
+  const ticksGroup = document.getElementById('preloaderTicks');
+  const needleGroup = document.getElementById('preloaderNeedle');
+  const progressArc = document.getElementById('preloaderProgressArc');
+  const barFill = document.getElementById('preloaderBarFill');
+  const percentEl = document.getElementById('preloaderPercent');
+
+  // Generate 49 crisp radial graduation markings across the 270-degree dial (-135deg to +135deg)
+  const totalTicks = 49;
+  const tickEls = [];
+  if (ticksGroup) {
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < totalTicks; i++) {
+      const deg = -135 + (i / (totalTicks - 1)) * 270;
+      const rad = (deg - 90) * (Math.PI / 180);
+      const isMajor = i % 6 === 0;
+      const isMid = !isMajor && i % 3 === 0;
+      const rOuter = 128;
+      const rInner = isMajor ? 111 : isMid ? 117 : 121;
+      const line = document.createElementNS(svgNS, 'line');
+      line.setAttribute('x1', (180 + Math.cos(rad) * rInner).toFixed(2));
+      line.setAttribute('y1', (180 + Math.sin(rad) * rInner).toFixed(2));
+      line.setAttribute('x2', (180 + Math.cos(rad) * rOuter).toFixed(2));
+      line.setAttribute('y2', (180 + Math.sin(rad) * rOuter).toFixed(2));
+      line.setAttribute('stroke', isMajor ? '#FFFFFF' : isMid ? '#168BFF' : '#C8D2DF');
+      line.setAttribute('stroke-width', isMajor ? '2.2' : '1.2');
+      line.setAttribute('stroke-linecap', 'round');
+      line.setAttribute('class', 'preloader-tick');
+      frag.appendChild(line);
+      tickEls.push(line);
+    }
+    ticksGroup.appendChild(frag);
+  }
+
+  let rafId = null;
+  let exitTimer = null;
+  let failsafeTimer = null;
+  let cleanedUp = false;
+  let logoRevealed = false;
+  let resourcesReady = document.readyState === 'complete';
+  const startTime = performance.now();
+  const minSweepDuration = 2100; // smooth 60fps 4-scene calibration choreography
+  const arcTotalLen = 640.88;
+
+  const computeActualReadiness = () => {
+    let score = 0;
+    if (document.readyState === 'interactive') score += 0.35;
+    else if (document.readyState === 'complete') score += 0.6;
+
+    const logoImg = preloader.querySelector('.preloader-logo');
+    if (logoImg && logoImg.complete) score += 0.15;
+
+    const heroVideo = document.querySelector('.full-banner-video');
+    if (!heroVideo || heroVideo.readyState >= 1) {
+      score += 0.15;
+    }
+
+    const bodyImgs = Array.from(document.querySelectorAll('main img')).slice(0, 6);
+    if (!bodyImgs.length) {
+      score += 0.1;
+    } else {
+      const done = bodyImgs.filter(img => img.complete).length;
+      score += 0.1 * (done / bodyImgs.length);
+    }
+
+    return Math.min(1, Math.max(0.15, score));
+  };
+
+  let displayProgress = 0;
+
+  const cleanup = () => {
+    if (cleanedUp) return;
+    cleanedUp = true;
+    if (rafId) cancelAnimationFrame(rafId);
+    if (exitTimer) clearTimeout(exitTimer);
+    if (failsafeTimer) clearTimeout(failsafeTimer);
+    window.removeEventListener('load', onWindowLoad);
+    try {
+      sessionStorage.setItem('duluxIntroShown', '1');
+    } catch (e) {}
+    root.classList.remove('preloader-active');
+    root.classList.add('preloader-skip');
+    if (preloader.parentNode) {
+      preloader.parentNode.removeChild(preloader);
+    }
+  };
+
+  const finishSequence = () => {
+    if (cleanedUp || preloader.classList.contains('is-exiting')) return;
+    preloader.classList.add('logo-revealed');
+    preloader.classList.add('is-exiting');
+    if (barFill) barFill.style.transform = 'scaleX(1)';
+    if (percentEl) percentEl.textContent = '100%';
+    exitTimer = setTimeout(cleanup, 620);
+  };
+
+  const onWindowLoad = () => {
+    resourcesReady = true;
+  };
+  window.addEventListener('load', onWindowLoad, { once: true });
+
+  const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+
+  const tickFrame = now => {
+    if (cleanedUp) return;
+    const elapsed = now - startTime;
+    const sweepT = Math.min(1, elapsed / minSweepDuration);
+    const easedSweep = easeOutCubic(sweepT);
+
+    // Real loading progress capped cleanly by current readiness until page finishes
+    const realScore = resourcesReady ? 1 : computeActualReadiness();
+    const targetProgress = resourcesReady && sweepT >= 1
+      ? 1
+      : Math.min(easedSweep * 0.94 + (realScore * 0.06), realScore * 0.98 + 0.02);
+
+    displayProgress += (targetProgress - displayProgress) * 0.18;
+    if (resourcesReady && sweepT >= 1 && displayProgress > 0.985) {
+      displayProgress = 1;
+    }
+
+    // Light up precision tick marks progressively
+    const litCount = Math.round(easedSweep * tickEls.length);
+    for (let i = 0; i < tickEls.length; i++) {
+      if (i < litCount) tickEls[i].classList.add('lit');
+    }
+
+    // Smooth precision Bourdon needle sweep (-135deg -> +96deg calibration check -> gentle settle to +72deg)
+    const overshootAngle = -135 + easedSweep * 231;
+    const settleOffset = sweepT > 0.72 ? Math.sin(((sweepT - 0.72) / 0.28) * Math.PI) * 5 : 0;
+    const angle = overshootAngle - settleOffset;
+    if (needleGroup) {
+      needleGroup.setAttribute('transform', `rotate(${angle.toFixed(2)} 180 180)`);
+    }
+    if (progressArc) {
+      const arcProgress = Math.min(1, (angle + 135) / 270);
+      progressArc.setAttribute('stroke-dashoffset', (arcTotalLen * (1 - arcProgress)).toFixed(2));
+    }
+
+    // Scene 3: Reveal crisp framed original DULUX™ logo once gauge sweeps past 42%
+    if (!logoRevealed && easedSweep >= 0.42) {
+      logoRevealed = true;
+      preloader.classList.add('logo-revealed');
+    }
+
+    // Scene 4: Electric-blue progress line + numeric readout
+    const clampedPct = Math.min(100, Math.max(0, Math.round(displayProgress * 100)));
+    if (barFill) {
+      barFill.style.transform = `scaleX(${Math.min(1, displayProgress).toFixed(4)})`;
+    }
+    if (percentEl) {
+      percentEl.textContent = `${clampedPct}%`;
+    }
+
+    if (resourcesReady && sweepT >= 1 && displayProgress >= 0.995) {
+      finishSequence();
+      return;
+    }
+
+    rafId = requestAnimationFrame(tickFrame);
+  };
+
+  rafId = requestAnimationFrame(tickFrame);
+
+  // Failsafe so slow external resources never block site access
+  failsafeTimer = setTimeout(() => {
+    resourcesReady = true;
+    finishSequence();
+  }, 4800);
+}
+
+// Initialize preloader first at t=0
+initDuluxPreloader();
 initRangeExplorer();
 initSectorGrid();
 renderCatalog('all');
