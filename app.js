@@ -29,6 +29,10 @@ const PRODUCTS = [
     "categoryLabel": "Industrial & Master",
     "type": "dial-black",
     "image": "images/Commercial Pressure Gauge.png",
+    "gallery": [
+      "images/Commercial Pressure Gauge.png",
+      "images/image copy 5.png"
+    ],
     "name": "Commercial Pressure Gauge",
     "accuracy": "Class 2.5 (2.5%)",
     "dials": "40, 50, 63, 95, 150, 250 mm",
@@ -354,7 +358,11 @@ const PRODUCTS = [
     "category": "diaphragm",
     "categoryLabel": "Diaphragm & Sanitary",
     "type": "flanged",
-    "image": "images/SMS & Schaffer Diaphragm Gauge.png",
+    "image": "images/image copy 4.png",
+    "gallery": [
+      "images/image copy 4.png",
+      "images/image copy 6.png"
+    ],
     "name": "SMS & Schaffer Diaphragm Gauge",
     "accuracy": "Class 1.6 (1.6% F.S.)",
     "dials": "100, 150 mm",
