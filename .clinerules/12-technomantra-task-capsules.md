@@ -18,7 +18,7 @@ The extension refreshes this file automatically. Prefer its concise state over o
 - Workspace ID: tm-ws-b9b338a6cf4100307f75ea12
 - Window ID: tm-win-d004eaf8bbbb57136a6ed2d8
 - Project: duluxpressuregauge
-- Framework: html-static
+- Framework: 
 - Developer mode: smart
 - Model mode: eco
 - Active file: index.html

@@ -47,7 +47,7 @@
       document.documentElement.classList.add(skip ? 'preloader-skip' : 'preloader-active');
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <!-- CINEMATIC PRECISION GAUGE LOADING SCREEN -->
@@ -60,44 +60,103 @@
 
     <div class="preloader-core">
       <div class="preloader-instrument" aria-hidden="true">
-        <div class="preloader-bezel-outer"></div>
-        <div class="preloader-bezel-inner"></div>
-        <div class="preloader-glass-sheen"></div>
-
-        <svg class="preloader-dial-svg" viewBox="0 0 360 360" fill="none">
+        <svg class="preloader-dial-svg" viewBox="0 0 360 448" fill="none">
           <defs>
-            <linearGradient id="preloaderArcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#0755A5" />
-              <stop offset="55%" stop-color="#168BFF" />
-              <stop offset="100%" stop-color="#FFFFFF" />
+            <linearGradient id="ssBezelOuter" x1="15%" y1="10%" x2="85%" y2="90%">
+              <stop offset="0%" stop-color="#f1f5f9" />
+              <stop offset="28%" stop-color="#94a3b8" />
+              <stop offset="52%" stop-color="#ffffff" />
+              <stop offset="76%" stop-color="#64748b" />
+              <stop offset="100%" stop-color="#dbe4ef" />
             </linearGradient>
-            <linearGradient id="preloaderNeedleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#168BFF" />
-              <stop offset="45%" stop-color="#FFFFFF" />
-              <stop offset="100%" stop-color="#C8D2DF" />
+            <linearGradient id="ssBezelInner" x1="85%" y1="10%" x2="15%" y2="90%">
+              <stop offset="0%" stop-color="#64748b" />
+              <stop offset="45%" stop-color="#e2e8f0" />
+              <stop offset="78%" stop-color="#94a3b8" />
+              <stop offset="100%" stop-color="#f8fafc" />
+            </linearGradient>
+            <radialGradient id="dialFaceGrad" cx="46%" cy="38%" r="64%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="78%" stop-color="#f4f7fb" />
+              <stop offset="100%" stop-color="#e2e8f0" />
+            </radialGradient>
+            <linearGradient id="ssStemGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#64748b" />
+              <stop offset="24%" stop-color="#cbd5e1" />
+              <stop offset="48%" stop-color="#f8fafc" />
+              <stop offset="72%" stop-color="#94a3b8" />
+              <stop offset="100%" stop-color="#475569" />
+            </linearGradient>
+            <linearGradient id="glassReflection" x1="15%" y1="8%" x2="82%" y2="85%">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.45)" />
+              <stop offset="35%" stop-color="rgba(255,255,255,0.08)" />
+              <stop offset="60%" stop-color="rgba(255,255,255,0)" />
+              <stop offset="100%" stop-color="rgba(22,139,255,0.06)" />
             </linearGradient>
           </defs>
 
-          <!-- Base circular instrumentation tracks -->
-          <circle cx="180" cy="180" r="154" stroke="rgba(200, 210, 223, 0.14)" stroke-width="1.2" />
-          <circle class="preloader-arc-track" cx="180" cy="180" r="136" stroke="rgba(200, 210, 223, 0.14)" stroke-width="3" stroke-dasharray="640.88 214" stroke-linecap="round" transform="rotate(135 180 180)" />
-          <circle class="preloader-arc-draw" id="preloaderProgressArc" cx="180" cy="180" r="136" stroke="url(#preloaderArcGrad)" stroke-width="3.2" stroke-dasharray="640.88 855" stroke-dashoffset="640.88" stroke-linecap="round" transform="rotate(135 180 180)" />
-
-          <!-- Graduated tick marks injected cleanly via JS -->
-          <g id="preloaderTicks"></g>
-
-          <!-- Inner calibrated ring -->
-          <circle cx="180" cy="180" r="98" stroke="rgba(22, 139, 255, 0.28)" stroke-width="1" stroke-dasharray="4 6" />
-
-          <!-- Precision damped Bourdon needle -->
-          <g class="preloader-needle-group" id="preloaderNeedle" transform="rotate(-135 180 180)">
-            <polygon points="177.2,196 182.8,196 180.9,52 179.1,52" fill="url(#preloaderNeedleGrad)" />
-            <circle cx="180" cy="180" r="11" fill="#0755A5" stroke="#C8D2DF" stroke-width="2" />
-            <circle cx="180" cy="180" r="4.5" fill="#168BFF" />
+          <!-- Bottom Machined SS Hex Nut & Threaded Process Connection -->
+          <g class="preloader-stem">
+            <!-- Hex Shank -->
+            <rect x="148" y="344" width="64" height="36" rx="3" fill="url(#ssStemGrad)" stroke="#475569" stroke-width="1.2" />
+            <line x1="164" y1="345" x2="164" y2="379" stroke="rgba(15,23,42,0.28)" stroke-width="1.2" />
+            <line x1="196" y1="345" x2="196" y2="379" stroke="rgba(15,23,42,0.28)" stroke-width="1.2" />
+            <rect x="147" y="343" width="66" height="5" rx="1.5" fill="rgba(15,23,42,0.25)" />
+            <!-- Neck collar -->
+            <rect x="155" y="380" width="50" height="8" rx="2" fill="url(#ssStemGrad)" stroke="#475569" stroke-width="1" />
+            <!-- Threaded NPT/BSP Spigot -->
+            <rect x="158" y="388" width="44" height="40" rx="3" fill="url(#ssStemGrad)" stroke="#475569" stroke-width="1.1" />
+            <path d="M158 394 L202 396 M158 400 L202 402 M158 406 L202 408 M158 412 L202 414 M158 418 L202 420 M158 424 L202 426" stroke="#334155" stroke-width="1.4" opacity="0.72" />
+            <path d="M164 428 L196 428 L193 436 L167 436 Z" fill="url(#ssStemGrad)" stroke="#475569" stroke-width="1" />
           </g>
+
+          <!-- Stainless Steel Outer Case & Bayonet Bezel -->
+          <circle cx="180" cy="180" r="168" fill="url(#ssBezelOuter)" stroke="#94a3b8" stroke-width="1.5" />
+          <circle cx="180" cy="180" r="154" fill="url(#ssBezelInner)" />
+          <circle cx="180" cy="180" r="147" fill="#0f172a" />
+
+          <!-- Authentic Industrial White Dial Face -->
+          <circle cx="180" cy="180" r="143" fill="url(#dialFaceGrad)" />
+
+          <!-- Scene 2: EN 837-1 Dual-Scale Markings, Standard Labels & Bourdon Needle -->
+          <g class="preloader-dial-face" id="preloaderDialFace">
+            <!-- Outer black scale arc (0-10 kg/cm2) & Inner red scale arc (0-150 psi) -->
+            <path id="outerScaleArc" d="M 96.5 263.5 A 118 118 0 1 1 263.5 263.5" stroke="#0b1633" stroke-width="1.6" stroke-linecap="round" />
+            <path id="innerScaleArc" d="M 119.2 240.8 A 86 86 0 1 1 240.8 240.8" stroke="#d93829" stroke-width="1.5" stroke-linecap="round" />
+
+            <!-- Radial dual-scale ticks & numerals injected by JS -->
+            <g id="preloaderTicks"></g>
+
+            <!-- Dial Center Markings per EN 837-1 -->
+            <text x="180" y="140" text-anchor="middle" fill="#0b1633" font-family="Space Grotesk, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.06em">EN 837-1</text>
+            <text x="180" y="213" text-anchor="middle" fill="#d93829" font-family="Space Grotesk, sans-serif" font-size="15.5" font-weight="700">psi</text>
+
+            <!-- Two metallic dial mounting screws -->
+            <circle cx="164" cy="228" r="4.5" fill="#cbd5e1" stroke="#64748b" stroke-width="1" />
+            <line x1="161.5" y1="226.5" x2="166.5" y2="229.5" stroke="#475569" stroke-width="1.1" />
+            <circle cx="196" cy="228" r="4.5" fill="#cbd5e1" stroke="#64748b" stroke-width="1" />
+            <line x1="193.5" y1="229.5" x2="198.5" y2="226.5" stroke="#475569" stroke-width="1.1" />
+
+            <text x="180" y="250" text-anchor="middle" fill="#0b1633" font-family="Space Grotesk, sans-serif" font-size="15.5" font-weight="700">kg/cm²</text>
+            <text x="262" y="286" text-anchor="middle" fill="#0b1633" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">Cl. 1.6</text>
+
+            <!-- Stop pin at 0 -->
+            <circle cx="110" cy="250" r="3" fill="#94a3b8" stroke="#334155" stroke-width="1" />
+
+            <!-- Classic EN 837-1 Black Bourdon Pointer with flared counter-tail -->
+            <g class="preloader-needle-group" id="preloaderNeedle" transform="rotate(-135 180 180)">
+              <polygon points="175.8,192 184.2,192 181.4,66 178.6,66" fill="#0b1633" />
+              <path d="M174.5 186 L185.5 186 L190 218 Q180 223 170 218 Z" fill="#0b1633" />
+              <circle cx="180" cy="180" r="10.5" fill="#64748b" stroke="#0b1633" stroke-width="1.8" />
+              <circle cx="180" cy="180" r="5" fill="#e2e8f0" stroke="#475569" stroke-width="1" />
+            </g>
+          </g>
+
+          <!-- Subtle protective instrument glass reflection -->
+          <circle cx="180" cy="180" r="143" fill="url(#glassReflection)" pointer-events="none" />
         </svg>
 
-        <!-- Scene 3: Framed Original DULUX Logo Reveal -->
+        <!-- Scene 3: Original DULUX Logo Reveal After Gauge Sweep -->
         <div class="preloader-medallion-halo"></div>
         <div class="preloader-logo-medallion" id="preloaderMedallion">
           <img src="images/dulux-official-logo.png" alt="DULUX" class="preloader-logo" width="1024" height="341" />
@@ -110,7 +169,7 @@
           <div class="preloader-progress-fill" id="preloaderBarFill"></div>
         </div>
         <div class="preloader-meta">
-          <span class="preloader-status-label">CALIBRATING PRECISION INSTRUMENTS</span>
+          <span class="preloader-status-label" id="preloaderStatusText">CALIBRATING PRESSURE GAUGE</span>
           <span class="preloader-percent" id="preloaderPercent">0%</span>
         </div>
       </div>
@@ -166,14 +225,18 @@
           <div class="mega-menu product-dropdown-menu" id="megaMenu">
             <a href="commercial-pressure-gauge.html">Commercial Pressure Gauge</a>
             <a href="economical-pressure-gauge.html">Economical Pressure Gauge</a>
+            <a href="economical-pressure-gauge-brass.html">Economical Pressure Gauge Brass</a>
             <a href="industrial-pressure-gauge.html">Industrial Pressure Gauge</a>
             <a href="stainless-steel-test-master-gauge.html">Stainless Steel Test &amp; Master Gauge</a>
-            <a href="chemical-sealed-diaphragm-gauge.html">Chemical Sealed, Flange Type, SMS &amp; Schaffer Diaphragm Gauge</a>
+            <a href="chemical-sealed.html">Chemical Sealed</a>
+            <a href="flange-type.html">Flange Type</a>
+            <a href="sms-schaffer-diaphragm-gauge.html">SMS &amp; Schaffer Diaphragm Gauge</a>
             <a href="electric-contact-pressure-gauge.html">Electric Contact Pressure Gauge</a>
             <a href="digital-pressure-gauge.html">Digital Pressure Gauge</a>
             <a href="homogenizer-gauge.html">Homogenizer Gauge</a>
             <a href="mrp-pressure-gauge.html">MRP Pressure Gauge</a>
-            <a href="bmt-gas-filled-pressure-gauge.html">BMT &amp; Gas Filled Pressure Gauge</a>
+            <a href="bmt-bimetal-temperature-gauge.html">BMT &amp; Bimetal Temperature Gauge</a>
+            <a href="gas-filled-temperature-gauge.html">Gas Filled Temperature Gauge</a>
             <a href="capsule-gauge.html">Capsule Gauge</a>
             <a href="triclover-gauge.html">Triclover Gauge</a>
             <a href="magnehelic-gauge.html">Magnehelic Gauge</a>
@@ -202,7 +265,7 @@
     <section class="video-banner-section" id="hero">
       <video
         class="full-banner-video"
-        src="images/gemini_generated_video_9a254a0e_gwr_video_mvp.mp4"
+        src="images/dulux_gauge_video (1).mp4"
         poster="images/hero-banner.jpg"
         autoplay
         muted
@@ -268,19 +331,8 @@
             <h2 class="section-title">Precision DULUX™ Gauge Portfolio.</h2>
           </div>
           <p class="section-sub">
-            Explore all <strong>14 engineered pressure &amp; temperature series</strong>. Filter by category or click <strong>Product Details</strong> on any instrument for complete brochure specifications.
+            Explore all <strong>18 engineered pressure &amp; temperature series</strong>. Click <strong>Product Details</strong> on any instrument for complete technical specifications.
           </p>
-        </div>
-
-        <div class="product-toolbar reveal">
-          <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter Product Categories">
-            <button type="button" class="filter-btn active" data-filter="all">All Series (14)</button>
-            <button type="button" class="filter-btn" data-filter="industrial">Industrial &amp; Master</button>
-            <button type="button" class="filter-btn" data-filter="diaphragm">Diaphragm &amp; Sanitary</button>
-            <button type="button" class="filter-btn" data-filter="digital">Digital &amp; Contact</button>
-            <button type="button" class="filter-btn" data-filter="specialty">Temp &amp; Low Pressure</button>
-          </div>
-          <span class="product-count-pill" id="productCountPill">Showing 14 Instruments</span>
         </div>
 
         <div class="dulux-product-grid" id="catalogGrid">
@@ -472,13 +524,17 @@
                     <option value="Industrial Pressure Gauge">Industrial Pressure Gauge (CL 1.0)</option>
                     <option value="Commercial Pressure Gauge">Commercial Pressure Gauge (CL 2.5)</option>
                     <option value="Economical Pressure Gauge">Economical Pressure Gauge (CL 1.6)</option>
+                    <option value="Economical Pressure Gauge Brass">Economical Pressure Gauge Brass (CL 1.6)</option>
                     <option value="SS Test & Master Gauge">SS Test &amp; Master Gauge (CL 0.25)</option>
-                    <option value="Chemical & Schaffer Diaphragm Gauge">Chemical &amp; Schaffer Diaphragm Gauge</option>
+                    <option value="Chemical Sealed">Chemical Sealed Diaphragm Gauge</option>
+                    <option value="Flange Type">Flange Type Diaphragm Gauge</option>
+                    <option value="SMS & Schaffer Diaphragm Gauge">SMS &amp; Schaffer Diaphragm Gauge</option>
                     <option value="Electric Contact Pressure Gauge">Electric Contact Pressure Gauge</option>
                     <option value="Digital Pressure Gauge">Digital Pressure Gauge (80mm LCD)</option>
                     <option value="Homogenizer Gauge">Homogenizer Gauge</option>
                     <option value="MRP Pressure Gauge">MRP Pressure Gauge</option>
-                    <option value="BMT & Gas Filled Gauge">BMT &amp; Gas Filled Pressure/Temp Gauge</option>
+                    <option value="BMT & Bimetal Temperature Gauge">BMT &amp; Bimetal Temperature Gauge</option>
+                    <option value="Gas Filled Temperature Gauge">Gas Filled Temperature Gauge (EN13190)</option>
                     <option value="Capsule Gauge">Capsule Low-Pressure Gauge</option>
                     <option value="Triclover Gauge">Triclover Sanitary Gauge</option>
                     <option value="Magnehelic Gauge">Magnehelic Differential Gauge</option>
@@ -581,16 +637,32 @@
       <div class="footer-links">
         <h4>Quick Links</h4>
         <a href="#hero">Home</a>
-        <a href="#catalog">Product Catalog</a>
-        <a href="about.html">About Company</a>
-        <a href="#enquiry">Get Quote</a>
+        <a href="about.html">About Us</a>
+        <a href="#catalog">Product</a>
+        <a href="contact.html">Contact Us</a>
       </div>
-      <div class="footer-links">
-        <h4>Key Series</h4>
-        <a href="#catalog" data-filter="industrial">Industrial &amp; Master</a>
-        <a href="#catalog" data-filter="diaphragm">Diaphragm &amp; Triclover</a>
-        <a href="#catalog" data-filter="digital">Digital &amp; Contact</a>
-        <a href="#catalog" data-filter="specialty">Capsule &amp; Magnehelic</a>
+      <div class="footer-links footer-links--categories">
+        <h4>Product Categories</h4>
+        <div class="footer-cat-grid">
+          <a href="commercial-pressure-gauge.html">Commercial Pressure Gauge</a>
+          <a href="economical-pressure-gauge.html">Economical Pressure Gauge</a>
+          <a href="economical-pressure-gauge-brass.html">Economical Pressure Gauge Brass</a>
+          <a href="industrial-pressure-gauge.html">Industrial Pressure Gauge</a>
+          <a href="stainless-steel-test-master-gauge.html">SS Test &amp; Master Gauge</a>
+          <a href="chemical-sealed.html">Chemical Sealed</a>
+          <a href="flange-type.html">Flange Type</a>
+          <a href="sms-schaffer-diaphragm-gauge.html">SMS &amp; Schaffer Diaphragm</a>
+          <a href="electric-contact-pressure-gauge.html">Electric Contact Pressure Gauge</a>
+          <a href="digital-pressure-gauge.html">Digital Pressure Gauge</a>
+          <a href="homogenizer-gauge.html">Homogenizer Gauge</a>
+          <a href="mrp-pressure-gauge.html">MRP Pressure Gauge</a>
+          <a href="bmt-bimetal-temperature-gauge.html">BMT &amp; Bimetal Temp Gauge</a>
+          <a href="gas-filled-temperature-gauge.html">Gas Filled Temperature Gauge</a>
+          <a href="capsule-gauge.html">Capsule Gauge</a>
+          <a href="triclover-gauge.html">Triclover Gauge</a>
+          <a href="magnehelic-gauge.html">Magnehelic Gauge</a>
+          <a href="compact-sealed-gauge.html">Compact Sealed Gauge</a>
+        </div>
       </div>
       <div class="footer-links">
         <h4>Compliance</h4>
@@ -640,6 +712,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
