@@ -358,11 +358,7 @@ const PRODUCTS = [
     "category": "diaphragm",
     "categoryLabel": "Diaphragm & Sanitary",
     "type": "flanged",
-    "image": "images/image copy 4.png",
-    "gallery": [
-      "images/image copy 4.png",
-      "images/image copy 6.png"
-    ],
+    "image": "images/image copy 6.png",
     "name": "SMS & Schaffer Diaphragm Gauge",
     "accuracy": "Class 1.6 (1.6% F.S.)",
     "dials": "100, 150 mm",
@@ -454,7 +450,7 @@ const PRODUCTS = [
     "category": "digital",
     "categoryLabel": "Digital & Contact",
     "type": "digital",
-    "image": "images/Digital Pressure Gauge.png",
+    "image": "images/image copy 7.png",
     "name": "Digital Pressure Gauge",
     "accuracy": "±0.1 / 0.25 / 0.5 / 1.0% F.S.",
     "dials": "80 mm (5-Digit LCD)",
