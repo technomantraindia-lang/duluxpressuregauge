@@ -4384,6 +4384,23 @@ body {
   gap: 14px;
   padding: 16px;
 }
+.detail-pedestal-stage--triple {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 14px;
+}
+.detail-pedestal-stage--triple .detail-photo-pane {
+  padding: 8px;
+}
+@media (max-width: 720px) {
+  .detail-pedestal-stage--triple {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: auto;
+  }
+  .detail-pedestal-stage--triple .detail-photo-pane {
+    height: 190px;
+  }
+}
 .detail-photo-pane {
   height: 100%;
   background: #ffffff;

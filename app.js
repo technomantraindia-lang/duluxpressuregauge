@@ -31,7 +31,8 @@ const PRODUCTS = [
     "image": "images/Commercial Pressure Gauge.png",
     "gallery": [
       "images/Commercial Pressure Gauge.png",
-      "images/image copy 5.png"
+      "images/image copy 5.png",
+      "images/image copy 8.png"
     ],
     "name": "Commercial Pressure Gauge",
     "accuracy": "Class 2.5 (2.5%)",
