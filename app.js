@@ -51,7 +51,7 @@ const PRODUCTS = [
       "Dial Size in mm": "40, 50, 63, 95, 150, 250",
       "Range": "-1 to 0, 0-1 to 0-400 Bar",
       "Construction": "Open front with push-in ring",
-      "Process Connection": "1/8\" NPT/BSP, 1/4\" NPT/BSP (M)",
+      "Process Connection": "1/8\" NPT/BSP, 1/4\" NPT/BSP, 3/8\" NPT/BSP (M) — Others on request",
       "Connection Location": "Bottom and Centre Back",
       "Accuracy": "Class 2.5 (2.5%)",
       "Protection According": "IP54",
@@ -59,7 +59,7 @@ const PRODUCTS = [
     },
     "materialSpecs": {
       "Pressure Connection": "Brass, optional Stainless Steel 316",
-      "Tube": "Phosphor Bronze, optional Stainless Steel 316",
+      "Tube": "Phosphorus Bronze, optional Stainless Steel 316",
       "Case / Ring": "Black finished steel case, optional Stainless Steel case",
       "Window": "Instrument glass, optional polycarbonate cap",
       "Dial": "Aluminium, black markings on white background",
@@ -178,7 +178,7 @@ const PRODUCTS = [
     "type": "dial-ss",
     "image": "images/Industrial Pressure Gauge.png",
     "name": "Industrial Pressure Gauge",
-    "accuracy": "Class 1.0 (1% F.S.)",
+    "accuracy": "Class 1.0 (1.0% F.S.)",
     "dials": "100, 150, 250 mm",
     "protection": "IP65 / IP66 / IP67",
     "summary": "Heavy-duty socket-and-case welded stainless-steel gauge with snap-action bayonet ring, rear blow-out disc, and optional electrical contacts or external zero adjustment.",
@@ -198,7 +198,7 @@ const PRODUCTS = [
       "Construction": "Open front cylindrical case with snap action bayonet ring with blow-out disc",
       "Process Connection": "1/8\", 1/4\", 3/8\", 1/2\" BSP / NPT (M), M20x1.5 (M) — Others on request",
       "Connection Location": "Lower Back, Bottom",
-      "Accuracy": "Class 1 (1% F.S.)",
+      "Accuracy": "Class 1.0 (1.0% F.S.)",
       "Protection According": "IP65 / IP66 / IP67",
       "Filling Liquids": "Glycerine",
       "Mounting": "Standard stem, optional panel, bracket, surface or others on request"
@@ -279,7 +279,7 @@ const PRODUCTS = [
       "images/image copy 3.png"
     ],
     "name": "Chemical Sealed",
-    "accuracy": "Class 1.6 (1.6% F.S.)",
+    "accuracy": "Class 1.0 (1.0% F.S.)",
     "dials": "100, 150 mm",
     "protection": "IP54 / Opt. IP65",
     "summary": "Chemical sealed diaphragm pressure gauge engineered to isolate the sensing element from corrosive, viscous, or crystallizing process media.",
@@ -296,7 +296,7 @@ const PRODUCTS = [
       "Construction": "Open front cylindrical case, optional with blow-out disc at the back",
       "Process Connection": "1/4\", 3/8\", 1/2\" BSP / NPT (M), M20x1.5 (M) — Others on request",
       "Connection Location": "Lower, back",
-      "Accuracy": "Class 1.6 (1.6% F.S.)",
+      "Accuracy": "Class 1.0 (1.0% F.S.)",
       "Protection According": "IP54, Optional IP65",
       "Mounting": "Standard stem"
     },
@@ -319,8 +319,8 @@ const PRODUCTS = [
     "categoryLabel": "Diaphragm & Sanitary",
     "type": "flanged",
     "image": "images/Flange Type Gauge.png",
-    "name": "Flange Type",
-    "accuracy": "Class 1.6 (1.6% F.S.)",
+    "name": "Flange Type Sealed",
+    "accuracy": "Class 1.0 (1.0% F.S.)",
     "dials": "100, 150 mm",
     "protection": "IP54 / Opt. IP65",
     "summary": "Direct ANSI B16.5, DIN, and BS flange-mounted diaphragm pressure gauge built for corrosive chemical lines, slurries, and heavy tank applications.",
@@ -336,7 +336,7 @@ const PRODUCTS = [
       "Range": "-1 to 0, 0-1 to 0-1600 Bar",
       "Construction": "Open front cylindrical case, optional with blow-out disc at the back",
       "Connection Location": "Lower, back",
-      "Accuracy": "Class 1.6 (1.6% F.S.)",
+      "Accuracy": "Class 1.0 (1.0% F.S.)",
       "Protection According": "IP54, Optional IP65",
       "Mounting": "Direct flange"
     },
@@ -360,18 +360,18 @@ const PRODUCTS = [
     "categoryLabel": "Diaphragm & Sanitary",
     "type": "flanged",
     "image": "images/image copy 6.png",
-    "name": "SMS & Schaffer Diaphragm Gauge",
-    "accuracy": "Class 1.6 (1.6% F.S.)",
+    "name": "Schaffer Diaphragm Gauge",
+    "accuracy": "Class 2.0 (2.0% F.S.)",
     "dials": "100, 150 mm",
     "protection": "IP54 / Opt. IP65",
-    "summary": "SMS sanitary and Schaffer low-pressure diaphragm gauge engineered for mbar and mmWC process measurement on viscous or corrosive lines.",
+    "summary": "Schaffer low-pressure diaphragm gauge engineered for mbar and mmWC process measurement on viscous or corrosive lines.",
     "features": [
       "Stainless steel construction",
       "Suitable for corrosive environments",
       "Protection IP54 (Optional IP65)",
       "Usable to full scale",
       "Overload protection 130%",
-      "Liquid-filled & Weatherproof"
+      "Weatherproof"
     ],
     "generalSpecs": {
       "Dial Size in mm": "100, 150",
@@ -379,9 +379,9 @@ const PRODUCTS = [
       "Construction": "Open front cylindrical case, optional with blow-out disc at the back",
       "Process Connection": "1/4\", 3/8\", 1/2\" BSP / NPT (M), M20x1.5 (M) — Others on request",
       "Connection Location": "Bottom and Lower",
-      "Accuracy": "Class 1.6 (1.6% F.S.)",
+      "Accuracy": "Class 2.0 (2.0% F.S.)",
       "Protection According": "IP54, Optional IP65",
-      "Execution": "Liquid-filled / Weatherproof",
+      "Execution": "Weatherproof",
       "Mounting": "Standard stem or flange"
     },
     "materialSpecs": {
@@ -424,7 +424,7 @@ const PRODUCTS = [
       "Connection Location": "Lower, back",
       "Accuracy": "Class 1.0 (1.0% F.S.)",
       "Protection According": "IP65",
-      "Filling Liquids": "Glycerine, transformer oil",
+      "Filling Liquids": "Not applicable",
       "Mounting": "Standard stem, optional panel, bracket, surface or others on request"
     },
     "materialSpecs": {
@@ -454,9 +454,9 @@ const PRODUCTS = [
     "image": "images/image copy 7.png",
     "name": "Digital Pressure Gauge",
     "accuracy": "±0.1 / 0.25 / 0.5 / 1.0% F.S.",
-    "dials": "80 mm (5-Digit LCD)",
+    "dials": "80 mm (4/5-Digit LCD)",
     "protection": "IP65 / IP67",
-    "summary": "High-precision piezoresistive pressure gauge featuring a large 5-digit backlit LCD, instant multi-unit conversion (Bar, PSI, MPa, kg/cm²), Zero, Peak Hold, and Min/Max logging.",
+    "summary": "High-precision piezoresistive pressure gauge featuring a large 4/5-digit backlit LCD, instant multi-unit conversion (Bar, PSI, MPa, kg/cm²), Zero, Peak Hold, and Min/Max logging.",
     "features": [
       "High-precision digital pressure measurement",
       "Large backlit LCD display for clear visibility",
@@ -469,10 +469,10 @@ const PRODUCTS = [
     "generalSpecs": {
       "Dial Size in mm": "80 mm",
       "Range": "-1 to 0, 0-1 to 0-1600 Bar",
-      "Construction": "5-digit Backlit LCD Display, high-precision piezoresistive pressure sensor, tough polycarbonate viewing window, compact & maintenance-free design for harsh industrial environments",
+      "Construction": "4/5-digit Backlit LCD Display, high-precision piezoresistive pressure sensor, tough polycarbonate viewing window, compact & maintenance-free design for harsh industrial environments",
       "Process Connection": "1/4\", 3/8\", 1/2\" BSP / NPT (M), M20x1.5 (M) — Others on request",
       "Connection Location": "Lower",
-      "Accuracy": "±0.1, 0.25, 0.5, 1.0% F.S.",
+      "Accuracy": "±0.1 / 0.25 / 0.5 / 1.0% F.S.",
       "Protection According": "IP65 / IP67",
       "Mounting": "Standard Bottom Mounting"
     },
@@ -533,7 +533,7 @@ const PRODUCTS = [
     "type": "mrp",
     "image": "images/MRP Pressure Gauge.png",
     "name": "MRP Pressure Gauge",
-    "accuracy": "Class 1.0 (1% F.S.)",
+    "accuracy": "Class 1.0 (1.0% F.S.)",
     "dials": "100, 150, 250 mm",
     "protection": "IP65 / IP66 / IP67",
     "summary": "Socket-and-case welded SS316 industrial gauge fitted with a red Maximum Reading Pointer (MRP) to capture and hold peak pressure surges on hydraulic and pump test rigs.",
@@ -553,7 +553,7 @@ const PRODUCTS = [
       "Construction": "Open front cylindrical case with snap action bayonet ring with blow-out disc",
       "Process Connection": "1/8\", 1/4\", 3/8\", 1/2\" BSP / NPT (M), M20x1.5 (M) — Others on request",
       "Connection Location": "Lower Back, Bottom",
-      "Accuracy": "Class 1 (1% F.S.)",
+      "Accuracy": "Class 1.0 (1.0% F.S.)",
       "Protection According": "IP65 / IP66 / IP67",
       "Filling Liquids": "Glycerine",
       "Mounting": "Standard stem, optional panel, bracket, surface or others on request"
@@ -582,11 +582,11 @@ const PRODUCTS = [
     "categoryLabel": "Temp & Low Pressure",
     "type": "capillary",
     "image": "images/BMT & Gas Filled Gauge Gas Filled Pressure Gau ge.png",
-    "name": "BMT & Bimetal Temperature Gauge",
+    "name": "Bimetal Temperature Gauge",
     "accuracy": "Class 1.0 (1.0% F.S.)",
     "dials": "63, 100, 150 mm",
     "protection": "IP65",
-    "summary": "Vibration-resistant BMT and Bimetal Temperature gauges built with SS 316L stem & capillary for pumps, compressors, reactors, and process machinery.",
+    "summary": "Vibration-resistant Bimetal Temperature gauges built with SS 316L stem & capillary for pumps, compressors, reactors, and process machinery.",
     "features": [
       "High accuracy & reliability with robust stainless-steel construction",
       "Excellent readability and stability under heavy vibration",
@@ -634,7 +634,7 @@ const PRODUCTS = [
     "image": "images/GAS FILLED TEMPERATURE GAUGE.png",
     "name": "Gas Filled Temperature Gauge",
     "accuracy": "± CL 1",
-    "dials": "DN63 / DN100 / DN125 / DN150 / DN250",
+    "dials": "63 / 100 / 125 / 150 / 250 mm",
     "protection": "IP65, Hermetically Sealed",
     "summary": "EN 13190 precision gas-filled temperature gauge featuring a Bourdon tube with temperature compensation, SS304/SS316 TIG-welded stem & case, and -100 to 650°C wide thermal range.",
     "features": [
@@ -646,7 +646,7 @@ const PRODUCTS = [
       "Bottom / Center Back / Every angle Clamp with External Zero Adjustment"
     ],
     "generalSpecs": {
-      "Dial Size": "DN63 / DN100 / DN125 / DN150 / DN250",
+      "Dial Size": "63 / 100 / 125 / 150 / 250",
       "Temp. Range": "-100 to 650°C",
       "Accuracy": "± CL 1",
       "Standard": "EN13190",
@@ -670,7 +670,7 @@ const PRODUCTS = [
     "type": "dial-ss",
     "image": "images/Capsule Gauge.png",
     "name": "Capsule Gauge",
-    "accuracy": "Class 2.0 (2.5% F.S.)",
+    "accuracy": "Class 2.0 (2.0% F.S.)",
     "dials": "63, 100, 150 mm",
     "protection": "IP54 / Opt. IP65",
     "summary": "High-sensitivity capsule-type sensing instrument engineered for ultra-low mbar and mmWC gas, air, draft, and differential-pressure measurement with quick pointer response.",
@@ -689,7 +689,7 @@ const PRODUCTS = [
       "Construction": "Open front cylindrical case, optional with blow-out disc at the back",
       "Process Connection": "1/4\", 3/8\", 1/2\" BSP / NPT (M), M20x1.5 (M) | Direct flange as per DIN/ANSI — Others on request",
       "Connection Location": "Lower",
-      "Accuracy": "Class 2.0 (2.5% F.S.)",
+      "Accuracy": "Class 2.0 (2.0% F.S.)",
       "Protection According": "IP54, Optional IP65",
       "Mounting": "Standard Diaphragm"
     },
@@ -713,7 +713,7 @@ const PRODUCTS = [
     "type": "triclover",
     "image": "images/triclover.png",
     "name": "Triclover Gauge",
-    "accuracy": "Class 1.6 (1.6% F.S.)",
+    "accuracy": "Class 1.0 (1.0% F.S.)",
     "dials": "63 mm",
     "protection": "IP54 / Opt. IP65",
     "summary": "Hygienic 63 mm Tri-Clamp (50/63 flange) diaphragm pressure gauge with crevice-free smooth stainless-steel finish for rapid installation in pharma, biotech, and food lines.",
@@ -728,9 +728,9 @@ const PRODUCTS = [
       "Dial Size in mm": "63",
       "Range": "-1 to 0, 0-1 to 0-1600 Bar",
       "Construction": "Open front cylindrical case, optional with blow-out disc at the back",
-      "Process Connection": "1/4\", 1/8\", 3/8\" BSP — Others on request",
+      "Process Connection": "50 / 63 and other sanitary flanges",
       "Connection Location": "Bottom",
-      "Accuracy": "Class 1.6 (1.6% F.S.)",
+      "Accuracy": "Class 1.0 (1.0% F.S.)",
       "Protection According": "IP54, Optional IP65",
       "Mounting": "Standard stem or Triclover"
     },
@@ -755,9 +755,9 @@ const PRODUCTS = [
     "type": "magnehelic",
     "image": "images/Magnehelic Gaugee.png",
     "name": "Magnehelic Gauge",
-    "accuracy": "Class 2.0 (2.5% F.S.)",
+    "accuracy": "Class 2.0 (2.0% F.S.)",
     "dials": "100 mm",
-    "protection": "IP54 / Opt. IP65",
+    "protection": "IP54",
     "summary": "Low-friction magnetic-helix differential pressure gauge delivering direct visual readings without external power for cleanrooms, HVAC ducts, filters, and non-corrosive gases.",
     "features": [
       "Measures low differential pressure",
@@ -774,15 +774,15 @@ const PRODUCTS = [
       "Dial Size in mm": "100",
       "Range": "-1 to 0, 0-1 to 0-1600 Bar",
       "Construction": "Open front cylindrical case",
-      "Process Connection": "1/4\", 3/8\", 1/2\" BSP — Others on request",
-      "Connection Location": "Bottom Connection",
-      "Accuracy": "Class 2.0 (2.5% F.S.)",
-      "Protection According": "IP54, Optional IP65",
+      "Process Connection": "1/8\" BSP",
+      "Connection Location": "Side, Back",
+      "Accuracy": "Class 2.0 (2.0% F.S.)",
+      "Protection According": "IP54",
       "Mounting": "Standard stem / back"
     },
     "materialSpecs": {
       "Process Connection": "Aluminium",
-      "Case / Bayonet Ring": "Aluminium",
+      "Case / Bezel": "Diecast Aluminium",
       "Window": "Instrument glass, optional laminated safety glass",
       "Dial": "Aluminium, black markings on white background",
       "Pointer": "Aluminium, black, optional micrometre adjustment"
@@ -797,11 +797,11 @@ const PRODUCTS = [
     "categoryLabel": "Diaphragm & Sanitary",
     "type": "flanged",
     "image": "images/Compact Sealed Gauge.png",
-    "name": "Compact Sealed Gauge",
+    "name": "Compact Sealed Gauge & SMS",
     "accuracy": "Class 1.6 (1.6% F.S.)",
     "dials": "100, 150 mm",
     "protection": "IP54 / Opt. IP65",
-    "summary": "Compact diaphragm-sealed pressure gauge designed for corrosive process lines with optional PTFE lining and standard stem or ANSI/DIN flange mounting.",
+    "summary": "Compact diaphragm-sealed and SMS sanitary pressure gauge designed for corrosive or hygienic process lines with optional PTFE lining and standard stem or ANSI/DIN flange mounting.",
     "features": [
       "Stainless steel construction",
       "Suitable for corrosive environments",
@@ -912,13 +912,13 @@ const CATEGORY_META = {
     badge: 'Digital & Contact',
     kicker: 'ELECTRONIC & SWITCHING SERIES',
     title: 'Digital LCD & Electric Contact Pressure Gauges',
-    desc: '5-digit backlit ±0.1% digital piezoresistive gauges and adjustable set-point electric contact alarm gauges.'
+    desc: '4/5-digit backlit ±0.1% digital piezoresistive gauges and adjustable set-point electric contact alarm gauges.'
   },
   specialty: {
     badge: 'Temp & Low Pressure',
     kicker: 'TEMPERATURE, mbar & DIFFERENTIAL SERIES',
-    title: 'BMT Gas-Filled, Capsule & Magnehelic Gauges',
-    desc: 'Stem & capillary BMT/gas gauges, low-pressure mbar/mmWC capsule gauges, and cleanroom Magnehelic differential gauges.'
+    title: 'Bimetal, Gas-Filled, Capsule & Magnehelic Gauges',
+    desc: 'Stem & capillary Bimetal/gas gauges, low-pressure mbar/mmWC capsule gauges, and cleanroom Magnehelic differential gauges.'
   }
 };
 
@@ -1302,7 +1302,7 @@ const PRODUCT_RANGES = [
     title: 'Diaphragm Pressure Gauges',
     count: '4 Series',
     eyebrow: 'CHEMICAL, FLANGED & SANITARY',
-    desc: 'Chemical Sealed, Flange Type, SMS & Schaffer, Compact Sealed, Triclover 50/63, and Homogenizer gauges engineered for corrosive or sanitary lines.',
+    desc: 'Chemical Sealed, Flange Type Sealed, Schaffer Diaphragm, Compact Sealed Gauge & SMS, Triclover 50/63, and Homogenizer gauges engineered for corrosive or sanitary lines.',
     dials: '63, 100, 150 mm',
     accuracy: 'Class 1.6 (1.6% F.S.)',
     protection: 'IP54 / Opt. IP65',
@@ -1313,9 +1313,9 @@ const PRODUCT_RANGES = [
   {
     id: 'temperature-gauge',
     title: 'Temperature Gauge',
-    count: 'BMT & Gas',
+    count: 'Bimetal & Gas',
     eyebrow: 'STEM & CAPILLARY SENSING',
-    desc: 'Vibration-resistant BMT and Gas-Filled gauges with SS 316L stem & capillary for pumps, compressors, and process vessels.',
+    desc: 'Vibration-resistant Bimetal and Gas-Filled gauges with SS 316L stem & capillary for pumps, compressors, and process vessels.',
     dials: '63, 100, 150 mm',
     accuracy: 'Class 1.0 (1.0% F.S.)',
     protection: 'IP65 Weatherproof',
@@ -1330,7 +1330,7 @@ const PRODUCT_RANGES = [
     eyebrow: 'LOW & DIFFERENTIAL PRESSURE',
     desc: 'High-sensitivity Capsule (mbar/mmWC) and Magnehelic differential gauges for cleanrooms, HVAC ducts, and non-corrosive gases.',
     dials: '63, 100, 150 mm',
-    accuracy: 'Class 2.0 (2.5% F.S.)',
+    accuracy: 'Class 2.0 (2.0% F.S.)',
     protection: 'IP54 / Opt. IP65',
     svgType: 'magnehelic',
     image: 'images/industries/capsule.png',
